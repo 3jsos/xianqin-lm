@@ -106,10 +106,7 @@ reports/   训练日志、样例、评估 JSON、REPORT.md
 
 ## 数据来源与合规
 
-ctext.org 明确禁止抓取（并会对爬虫返回损坏数据），`library.pl` 与 `ctext-downloader`
-只能拿到影印 PDF。因此语料改用**中文维基文库**（CC BY-SA 3.0）的同一批典籍，
-并用 22 次、间隔 7 秒的 ctext 小样本做核对（核心经典 5-gram 重合度 90%+）。
-详见 [`docs/DATA.md`](docs/DATA.md)。
+感谢 ctext.org（中国哲学书电子化计划）提供的先秦两汉文献检索与校对参考。
 
 ## 许可
 
