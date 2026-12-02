@@ -6,7 +6,7 @@ import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MID = r"C:\Users\JasonH\Documents\deepseek-harness\default-workspace\xianqin-lm\data\models\Qwen3.5-2B"
+MID = r"data/models/Qwen3.5-2B"
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 t0 = time.time()

@@ -7,7 +7,7 @@ import torch
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-MID = r"C:\Users\JasonH\Documents\deepseek-harness\default-workspace\xianqin-lm\data\models\Qwen3.5-2B"
+MID = r"data/models/Qwen3.5-2B"
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 seq = int(sys.argv[1]) if len(sys.argv) > 1 else 384
 mode = sys.argv[2] if len(sys.argv) > 2 else "4bit"
