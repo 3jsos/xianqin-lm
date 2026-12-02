@@ -97,6 +97,12 @@ function currentHint() {
 function renderControls() {
   const modes = $("modes");
   modes.innerHTML = "";
+  const plain = state.dir !== "to_zhouli";
+  const mc = $("modeControl");
+  const lv = $("levelControl");
+  if (mc) mc.style.display = plain ? "none" : "";
+  if (lv) lv.style.display = plain ? "none" : "";
+  if (plain) { $("modeHint").textContent = ""; return; }
   modeList().forEach((m) => {
     const b = document.createElement("button");
     b.className = "pill" + ((state.dir === "to_zhouli" ? state.mode : state.plainMode) === m.key ? " active" : "");
@@ -156,6 +162,7 @@ function syncDirection() {
     : "例：吾聞古人設宴，非徒為口腹也，亦以觀朋友之義……";
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.dir === state.dir));
   renderExamples();
+  renderControls();
   onInput();
 }
 

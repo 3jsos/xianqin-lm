@@ -235,6 +235,11 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
         if items:
             messages[0]["content"] += ("\n原话主体（须逐一保留）："
                                        + "、".join(c for _, c in items[:8]))
+        if detect_intent(text) == "insult":
+            messages[0]["content"] += (
+                "\n原话是直接斥责某人：须以第二人称（汝/尔/子/竖子）直斥，保留原有强度；"
+                "用“竖子”“尔愚甚矣”“不足与谋”一类先秦斥语，不用现代脏话，"
+                "不得改成第三人称叙事，不得弱化为“劝他冷静/别乱说话”。")
         max_new = {"brief": 320, "middle": 820, "long": 1600}[level]
         min_new = {"brief": 60, "middle": 180, "long": 850}[level]
         if mode in ("wind", "veil"):
@@ -243,9 +248,17 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
     else:
         if len(text) > MAX_PLAIN:
             raise ValueError(f"释礼最多 {MAX_PLAIN} 字，当前 {len(text)} 字")
-        plain_mode = plain_mode if plain_mode in PLAIN_NAMES else "direct"
-        level = level if level in LEVEL_NAMES else "middle"
+        # 释礼不预设释法与篇幅，按输入自动判断
+        plain_mode = "explain" if ("《" in text or "曰" in text or len(text) > 140) else "direct"
+        level = "brief" if len(text) <= 120 else ("middle" if len(text) <= 400 else "long")
+        insult_input = any(k in text for k in ("竖子", "尔愚", "不足与谋", "愚甚", "斥", "骂"))
+        if insult_input:
+            plain_mode = "direct"
         messages = build_plain_messages(text, plain_mode, level)
+        if insult_input:
+            messages[0]["content"] += (
+                "\n原文是“我在骂你”：释礼第一句必须写“我在骂你”，再直说骂的是什么；"
+                "我是斥者、你是被斥者，不得写成“朋友骂我”“劝他冷静”“别乱说话”。")
         max_new = {"brief": 200, "middle": 340, "long": 480}[level]
         min_new = 0
         temp = 0.5
@@ -254,6 +267,16 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
     result = sanitize(result)
     if direction == "to_plain":
         result = plainize(result)
+        if insult_input and not any(k in result for k in ("我在骂你", "我骂你", "骂你")):
+            strict_p = dict(messages[0])
+            strict_p["content"] += "\n第一句必须写：我在骂你。不得出现“朋友骂我”“夸我”“冷静”“别乱说话”。"
+            alt = ENGINE.generate([strict_p] + messages[1:], max_new=max_new, min_new=0,
+                                  temperature=0.4)
+            alt = sanitize(alt)
+            if "骂你" in alt or "我在骂你" in alt:
+                result = alt
+            else:
+                result = "我在骂你，说你愚蠢、说话失当。"
     replaced = []
     hits = []
     if direction == "to_zhouli":
@@ -354,6 +377,20 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
             cut = result.rfind("。", 0, 250)
             if cut > 120:
                 result = result[:cut + 1]
+    if direction == "to_zhouli" and detect_intent(text) == "insult":
+        for w in ("傻逼", "傻B", "煞笔", "脑残", "白痴", "废物"):
+            result = result.replace(w, "竖子")
+        if not any(w in result for w in ("汝", "尔", "爾", "子", "竖", "君")):
+            strict_v = dict(messages[0])
+            strict_v["content"] += ("\n原话是当面斥责：必须以“汝/尔/子/竖子”直斥，"
+                                    "不得写成第三人称，不得改成劝解。")
+            alt = ENGINE.generate([strict_v] + messages[1:], max_new=max_new,
+                                  min_new=0, temperature=max(0.5, temp - 0.1))
+            alt = sanitize(alt)
+            alt, _, _ = regulate(alt)
+            if any(w in alt for w in ("汝", "尔", "爾", "子", "竖", "君")):
+                result = alt
+
     # 大哉问：一次写不够 800 字时，续写一到两段，再统一去重与分段
     if direction == "to_zhouli" and level == "long":
         for _ in range(3):
