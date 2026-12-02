@@ -81,9 +81,23 @@ class Engine:
         tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        model = AutoModelForCausalLM.from_pretrained(
-            model_id, torch_dtype=torch.bfloat16, device_map={"": 0},
-            attn_implementation="sdpa", trust_remote_code=True)
+
+        # device fallback: CUDA -> Apple MPS -> CPU
+        if torch.cuda.is_available():
+            device, dtype = "cuda", torch.bfloat16
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id, torch_dtype=dtype, device_map={"": 0},
+                attn_implementation="sdpa", trust_remote_code=True)
+        else:
+            mps = getattr(torch.backends, "mps", None)
+            if mps is not None and mps.is_available():
+                device, dtype = "mps", torch.float16
+            else:
+                device, dtype = "cpu", torch.float32
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id, torch_dtype=dtype, attn_implementation="sdpa",
+                trust_remote_code=True).to(device)
+        print(f"[engine] device={device} dtype={dtype}", flush=True)
         if self.adapter:
             ap = ROOT / self.adapter
             if ap.exists():
@@ -91,6 +105,7 @@ class Engine:
                 model = PeftModel.from_pretrained(model, str(ap))
         model.eval()
         self.tok, self.model = tok, model
+        self.device = device
         print("[engine] ready", flush=True)
 
     def unload(self) -> None:
@@ -98,7 +113,8 @@ class Engine:
         self.tok = None
         gc.collect()
         try:
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
         except Exception:
             pass
 

@@ -51,6 +51,21 @@ data/lexicon/  说文参照字表、现代名词映射、三礼短句、四书�
 docs/          TONES.md（六辞气）/ SUBJECT.md（主语）/ RHETORIC.md（赋比兴）/ PUBLIC.md
 ```
 
+
+## 直接使用已训练的 adapter
+
+不想自己训练，可直接下载 v0.3.0 的 LoRA 权重（约 154 MB）：
+
+<https://github.com/3jsos/xianqin-lm/releases/tag/v0.3.0>
+
+```bash
+unzip adapter_qwen35_2b_wenyan_v3.zip -d out/wenyan-sft/adapter
+python serve/web_server.py --port 8770 --open
+```
+
+Mac（Apple Silicon）无需 CUDA：`serve/engine.py` 会自动选择 `mps` + `float16`，
+LoRA 推理不依赖 bitsandbytes；2B 模型在 16 GB 内存上可运行。
+
 ## 训练 / 复现
 
 ```bash
