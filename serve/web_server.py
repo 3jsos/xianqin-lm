@@ -45,6 +45,7 @@ TOKEN = ""
 LOG: deque = deque(maxlen=80)
 LOG_LOCK = threading.Lock()
 GEN_LOCK = threading.Lock()
+LAST_RESULT: dict = {}
 HTTPD = None
 PUBLIC_OPEN = False
 MODEL_PATH = ""
@@ -486,6 +487,10 @@ class Handler(BaseHTTPRequestHandler):
             with LOG_LOCK:
                 self._json(200, {"logs": list(LOG)[-50:]})
             return
+        if path == "/api/last":
+            with LOG_LOCK:
+                self._json(200, LAST_RESULT or {})
+            return
         if path == "/api/meta":
             self._json(200, {
                 "modes": [{"key": k, "text": v, "hint": MODE_BAIHUA.get(k, "")}
@@ -563,7 +568,7 @@ class Handler(BaseHTTPRequestHandler):
             if not STATE["ready"]:
                 self._json(503, {"error": "loading"})
                 return
-            if not GEN_LOCK.acquire(blocking=False):
+            if not GEN_LOCK.acquire(timeout=150):
                 self._json(503, {"error": "模型正忙，请稍候"})
                 return
             try:
@@ -585,7 +590,7 @@ class Handler(BaseHTTPRequestHandler):
             if not rate_ok(self.client_address[0]):
                 self._json(429, {"error": "问得太急，请稍后再问"})
                 return
-            if not GEN_LOCK.acquire(blocking=False):
+            if not GEN_LOCK.acquire(timeout=150):
                 self._json(503, {"error": "模型正忙，请稍候再问"})
                 return
             try:
@@ -605,6 +610,11 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 GEN_LOCK.release()
             STATE["requests"] += 1
+            with LOG_LOCK:
+                LAST_RESULT.clear()
+                LAST_RESULT.update(out)
+                LAST_RESULT["ts"] = int(time.time())
+                LAST_RESULT["input"] = str(body.get("text", ""))[:80]
             self._json(200, out)
             return
 

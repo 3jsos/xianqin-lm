@@ -8,6 +8,8 @@ const state = {
   busy: false,
 };
 
+const STORE_KEY = "zhouli_last_v1";
+
 const EXAMPLES = {
   to_zhouli: [
     "疯狂星期四，谁愿请我一食才合乎周礼",
@@ -195,22 +197,33 @@ async function submit() {
   resultPanel.hidden = true;
 
   try {
-    const r = await fetch("/api/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        text,
-        direction: state.dir,
-        mode: state.mode,
-        level: state.level,
-        plainMode: state.plainMode,
-      }),
-    });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || "生成失败");
+    let r, j;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      r = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text,
+          direction: state.dir,
+          mode: state.mode,
+          level: state.level,
+          plainMode: state.plainMode,
+        }),
+      });
+      j = await r.json();
+      if (r.ok) break;
+      if (r.status === 503 && /正忙|加载/.test(j.error || "")) {
+        $("latency").textContent = "上一篇还在生成，排队中……";
+        await new Promise((res) => setTimeout(res, 3000));
+        continue;
+      }
+      throw new Error(j.error || "生成失败");
+    }
+    if (!r.ok) throw new Error(j.error || "模型一直忙，请稍后再试");
     state.last = j;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...j, input: text, dir: state.dir, ts: Date.now() })); } catch (e) {}
     output.textContent = j.result;
-    const tier = { light: "小礼", standard: "成礼", grand: "大礼" }[j.level] || "";
+    const tier = { brief: "片言", middle: "善哉问", long: "大哉问" }[j.level] || "";
     $("latency").textContent = `本地生成 ${(j.ms / 1000).toFixed(1)}s · ${j.chars} 字${tier ? " · " + tier : ""}`;
     if (j.quote && !String(j.result || "").includes("《" + (j.quote.book || "周礼"))) {
       const ql = $("quoteLine");
@@ -345,4 +358,44 @@ function downloadCard(data) {
   a.click();
 }
 
+
+function renderRestored(j, note) {
+  if (!j || !j.result) return;
+  state.last = j;
+  if (j.input) { input.value = j.input; }
+  output.textContent = j.result;
+  $("latency").textContent = note || "上次的礼帖";
+  if (j.quote && !String(j.result).includes("《" + (j.quote.book || "周礼"))) {
+    $("quoteLine").innerHTML = `<b>《${j.quote.book || "周礼"}·${j.quote.chapter}》</b>曰：“${j.quote.text}”`;
+    $("quoteLine").hidden = false;
+  } else {
+    $("quoteLine").hidden = true;
+  }
+  resultPanel.hidden = false;
+  errorPanel.hidden = true;
+}
+
+async function restoreLast() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && saved.result) {
+      renderRestored(saved, `上次的礼帖 · ${new Date(saved.ts).toLocaleTimeString("zh-CN", { hour12: false })}`);
+      return;
+    }
+  } catch (e) {}
+  // 刷新时若上一篇仍在生成，等它完成并从服务端取回
+  for (let i = 0; i < 20; i++) {
+    try {
+      const r = await fetch("/api/last");
+      const j = await r.json();
+      if (j && j.result) {
+        renderRestored(j, "已取回刚才的礼帖");
+        return;
+      }
+    } catch (e) {}
+    await new Promise((res) => setTimeout(res, 3000));
+  }
+}
+
 boot();
+restoreLast();
