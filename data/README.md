@@ -27,6 +27,7 @@
 | data/models/ | Qwen3.5-2B 基座，约 4.5 GB，请按 README 自行下载 |
 | out/ | CPT/SFT adapter 与 checkpoint，体积大且可复现 |
 | data/clean/books/ | 分书全文，130 MB，可由脚本重建 |
+| data/clean/passages.jsonl | 合并语料 29 MB，可由 build_corpus.py 重建 |
 | tools/cloudflared.exe | 二进制，按需下载 |
 
 ## 引用要求
