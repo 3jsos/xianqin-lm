@@ -251,7 +251,8 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
         # 释礼不预设释法与篇幅，按输入自动判断
         plain_mode = "explain" if ("《" in text or "曰" in text or len(text) > 140) else "direct"
         level = "brief" if len(text) <= 120 else ("middle" if len(text) <= 400 else "long")
-        insult_input = any(k in text for k in ("竖子", "尔愚", "不足与谋", "愚甚", "斥", "骂"))
+        insult_input = any(k in text for k in ("竖子", "尔愚", "汝愚", "不足与", "愚甚", "斥", "骂",
+                                          "诟", "狂", "痴", "禽兽", "无耻"))
         if insult_input:
             plain_mode = "direct"
         messages = build_plain_messages(text, plain_mode, level)
@@ -377,6 +378,18 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
             cut = result.rfind("。", 0, 250)
             if cut > 120:
                 result = result[:cut + 1]
+    if (direction == "to_zhouli" and detect_intent(text) == "insult"
+            and any(k in result for k in ("责我", "骂我", "非我", "斥我"))):
+        strict_d = dict(messages[0])
+        strict_d["content"] += ("\n立场写反了：斥者是我，被斥者是汝/尔/竖子；"
+                                "须写“我斥汝”“竖子妄言”，不得写“竖子责我”。")
+        flipped = ENGINE.generate([strict_d] + messages[1:], max_new=max_new,
+                                  min_new=0, temperature=0.5)
+        flipped = sanitize(flipped)
+        flipped, _, _ = regulate(flipped)
+        if not any(k in flipped for k in ("责我", "骂我", "非我", "斥我")):
+            result = flipped
+
     if direction == "to_zhouli" and detect_intent(text) == "insult":
         for w in ("傻逼", "傻B", "煞笔", "脑残", "白痴", "废物"):
             result = result.replace(w, "竖子")
@@ -409,7 +422,8 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
                 break
             result = result.rstrip() + "\n\n" + extra.lstrip()
     quote = None
-    if direction == "to_zhouli" and os.environ.get("ZHULI_QUOTE", "1") != "0":
+    if (direction == "to_zhouli" and os.environ.get("ZHULI_QUOTE", "1") != "0"
+            and detect_intent(text) != "insult"):
         q = pick_quote(text, used=result)
         if q:
             quote = {"book": q.get("book", "礼记"), "chapter": q["chapter"], "text": q["text"]}
