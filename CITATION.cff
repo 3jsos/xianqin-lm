@@ -13,7 +13,6 @@ keywords:
   - lora
   - zhouli
 authors:
-  - family-names: "xianqin-lm"
-    given-names: "contributors"
+  - name: "3jsos"
 version: "0.3.0"
 date-released: "2026-12-02"
