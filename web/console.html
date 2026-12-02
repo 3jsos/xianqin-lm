@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>合乎周礼 · 控制台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --paper:#f7f2e6; --ink:#241d18; --soft:#6b5d4b; --red:#8b1e1e; --line:#d9ccb4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 24px 48px; background:linear-gradient(180deg,#faf6ec,#f1e9d8);
+         color:var(--ink); font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .seal { width:44px; height:44px; display:grid; place-items:center; background:var(--red);
+          color:#fbf6ea; border-radius:8px; font-size:26px; }
+  h1 { font-size:22px; margin:0; letter-spacing:.18em; }
+  .sub { color:var(--soft); font-size:12px; margin-top:4px; letter-spacing:.1em; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px; }
+  .card { background:rgba(255,253,247,.8); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .k { font-size:11px; color:var(--soft); letter-spacing:.12em; }
+  .card .v { font-size:20px; margin-top:6px; }
+  .panel { background:rgba(255,253,247,.8); border:1px solid var(--line); border-radius:12px;
+           padding:16px 18px; margin-bottom:16px; }
+  .panel h2 { font-size:15px; margin:0 0 12px; letter-spacing:.16em; color:var(--red); }
+  textarea, select, input { font-family:inherit; font-size:14px; padding:8px 10px; border:1px solid var(--line);
+           border-radius:8px; background:#fffdf7; color:var(--ink); }
+  textarea { width:100%; min-height:70px; resize:vertical; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { font-family:inherit; font-size:14px; padding:8px 18px; border-radius:8px; border:1px solid var(--line);
+           background:#fffdf7; cursor:pointer; }
+  button.primary { background:var(--red); border-color:var(--red); color:#fbf6ea; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--soft); font-weight:400; }
+  .out { white-space:pre-wrap; line-height:1.9; margin-top:12px; font-size:15px; }
+  .muted { color:var(--soft); font-size:12px; }
+  button.danger { border-color: rgba(139,30,30,.55); color: var(--red); }
+  button.danger:hover { background: rgba(139,30,30,.08); }
+  .btn-link {
+    display: inline-block; font-size: 14px; padding: 8px 18px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fffdf7; color: var(--ink);
+    text-decoration: none;
+  }
+  .btn-link:hover { border-color: var(--red); color: var(--red); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#2f6b45; margin-right:6px; }
+  .dot.off { background:#9a8d79; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">礼</div>
+    <div>
+      <h1>合乎周礼 · 控制台</h1>
+      <div class="sub">本地模型运行状态 / 快速测试 / 最近请求</div>
+    </div>
+  </header>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="panel">
+    <h2>快速测试</h2>
+    <textarea id="testText">老板又让周末加班，我想拒绝</textarea>
+    <div class="row">
+      <select id="testDir"><option value="to_zhouli">问礼</option><option value="to_plain">释礼</option></select>
+      <select id="testMode"></select>
+      <button class="primary" id="run">运行</button>
+      <span class="muted" id="testMeta"></span>
+    </div>
+    <div class="out" id="out"></div>
+  </div>
+
+  <div class="panel">
+    <h2>最近请求</h2>
+    <table>
+      <thead><tr><th>时间</th><th>方向</th><th>辞气/释法</th><th>档位</th><th>字数</th><th>耗时</th><th>语法</th><th>引经</th></tr></thead>
+      <tbody id="logs"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>服务控制</h2>
+    <div class="row">
+      <a class="btn-link" href="/" target="_blank" rel="noopener">打开前端页面</a>
+      <button id="tunnelToggle">开启隧道</button>
+      <button id="modelToggle">停止模型</button>
+      <button id="publicToggle">开启公网</button>
+      <button class="danger" id="shutdown">关闭模型服务</button>
+    </div>
+    <div class="row">
+      <span class="muted" id="tunnelInfo">隧道未开启</span>
+    </div>
+    <div class="row">
+      <span class="muted" id="shutdownMsg">停止模型只释放显存、网页仍在；关闭公网后隧道地址一律 403；关闭服务会退出进程，需重新运行 启动.bat</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>鉴权</h2>
+    <div class="row">
+      <input id="token" placeholder="访问令牌（未启用可留空）" style="flex:1;min-width:200px" />
+      <button id="saveToken">保存到本机</button>
+      <span class="muted">令牌只保存在浏览器 localStorage</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem("zhouli_token") || "";
+let lastStatus = null;
+$("token").value = token;
+$("saveToken").onclick = () => { token = $("token").value.trim(); localStorage.setItem("zhouli_token", token); refresh(); };
+
+function headers() { return token ? { "Authorization": "Bearer " + token } : {}; }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { ...headers(), ...(opts.headers || {}) } });
+  if (r.status === 401) throw new Error("需要令牌");
+  return r.json();
+}
+
+function fmtTime(ts) {
+  const d = new Date(ts * 1000);
+  return d.toLocaleTimeString("zh-CN", { hour12: false });
+}
+
+async function refresh() {
+  try {
+    const s = await api("/api/console/status");
+    lastStatus = s;
+    $("modelToggle").textContent = s.model_ready ? "停止模型" : "启动模型";
+    $("publicToggle").textContent = s.public_open ? "关闭公网" : "开启公网";
+    const t = s.tunnel || {};
+    $("tunnelToggle").textContent = t.running ? "停止隧道" : "开启隧道";
+    $("tunnelInfo").textContent = t.running
+      ? (t.url ? "隧道地址：" + t.url : "隧道启动中……")
+      : (t.error ? "隧道错误：" + t.error : "隧道未开启");
+    const cards = [
+      ["模型", s.ready ? "已就绪" : "加载中"],
+      ["基座", "Qwen3.5-2B"],
+      ["adapter", s.adapter.split(/[\\/]/).slice(-2).join("/")],
+      ["运行", Math.floor(s.uptime_s / 60) + " 分"],
+      ["请求", s.requests],
+      ["平均耗时", (s.avg_ms / 1000).toFixed(1) + " s"],
+      ["引经", s.quote ? "开" : "关"],
+      ["模型", s.model_ready ? "已加载" : "未加载"],
+      ["公网", s.public_open ? "开" : "关"],
+      ["鉴权", s.token_required ? "令牌" : "本机开放"],
+    ];
+    $("cards").innerHTML = cards.map(([k, v]) =>
+      `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+    if ($("testMode").options.length === 0) {
+      $("testMode").innerHTML = s.modes.map((m) => `<option>${m}</option>`).join("");
+    }
+    const logs = await api("/api/console/logs");
+    $("logs").innerHTML = logs.logs.slice().reverse().map((l) =>
+      `<tr><td>${fmtTime(l.ts)}</td><td>${l.direction === "to_zhouli" ? "问礼" : "释礼"}</td><td>${l.mode}</td>
+       <td>${l.level}</td><td>${l.chars}</td><td>${(l.ms / 1000).toFixed(1)}s</td>
+       <td>${l.hard}</td><td>${l.quote || "-"}</td></tr>`).join("");
+  } catch (e) {
+    $("cards").innerHTML = `<div class="card"><div class="k">错误</div><div class="v">${e.message}</div></div>`;
+  }
+}
+
+$("run").onclick = async () => {
+  $("out").textContent = "生成中……";
+  $("testMeta").textContent = "";
+  const t0 = Date.now();
+  try {
+    const j = await api("/api/console/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: $("testText").value,
+        direction: $("testDir").value,
+        mode: $("testMode").value,
+        plainMode: "direct",
+      }),
+    });
+    if (j.error) { $("out").textContent = "错误：" + j.error; return; }
+    $("out").textContent = j.result + (j.quote ? `\n\n——引《周礼·${j.quote.chapter}》` : "");
+    $("testMeta").textContent = `${j.chars} 字 · ${((Date.now() - t0) / 1000).toFixed(1)}s · ${j.level}`;
+    refresh();
+  } catch (e) {
+    $("out").textContent = "错误：" + e.message;
+  }
+};
+
+$("shutdown").onclick = async () => {
+  if (!confirm("确认关闭模型服务？关闭后需重新启动。")) return;
+  try {
+    await api("/api/console/shutdown", { method: "POST" });
+    $("shutdownMsg").textContent = "已请求关闭，页面即将失联。";
+  } catch (e) {
+    $("shutdownMsg").textContent = "关闭失败：" + e.message;
+  }
+};
+
+
+$("tunnelToggle").onclick = async () => {
+  const running = !!(lastStatus && lastStatus.tunnel && lastStatus.tunnel.running);
+  try {
+    await api("/api/console/tunnel", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: running ? "stop" : "start" }),
+    });
+    $("tunnelInfo").textContent = running ? "隧道已停止" : "隧道启动中……";
+    setTimeout(refresh, 3000);
+  } catch (e) { $("tunnelInfo").textContent = "操作失败：" + e.message; }
+};
+
+$("modelToggle").onclick = async () => {
+  const on = !(lastStatus && lastStatus.model_ready);
+  $("shutdownMsg").textContent = on ? "正在加载模型……" : "正在释放模型……";
+  try {
+    await api("/api/console/model", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ on }),
+    });
+    setTimeout(refresh, 1200);
+  } catch (e) { $("shutdownMsg").textContent = "操作失败：" + e.message; }
+};
+
+$("publicToggle").onclick = async () => {
+  const open = !(lastStatus && lastStatus.public_open);
+  try {
+    await api("/api/console/public", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ open }),
+    });
+    $("shutdownMsg").textContent = open ? "公网接口已开启（仍需令牌）。" : "公网接口已关闭。";
+    refresh();
+  } catch (e) { $("shutdownMsg").textContent = "操作失败：" + e.message; }
+};
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

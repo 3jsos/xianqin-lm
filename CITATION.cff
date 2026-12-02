@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "若使用本项目的模型、语料或引文库，请引用以下条目。"
+title: "xianqin-lm: 先秦文言模型（问礼 / 释礼）"
+abstract: "以先秦两汉典籍做年代加权继续预训练与文言指令微调，提供文言写作、六辞气、三档篇幅与三礼/四书五经引文的本地网页服务。"
+type: software
+license: MIT
+repository-code: "https://github.com/Aspirin0000/xianqin-lm"
+keywords:
+  - classical-chinese
+  - pre-qin
+  - wenyan
+  - qwen
+  - lora
+  - zhouli
+authors:
+  - family-names: "xianqin-lm"
+    given-names: "contributors"
+version: "0.3.0"
+date-released: "2026-12-02"

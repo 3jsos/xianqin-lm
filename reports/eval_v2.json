@@ -1,0 +1,134 @@
+[
+  {
+    "label": "sft_v2",
+    "adapter": "out/wenyan-sft/adapter",
+    "val_passages": 2385,
+    "samples": [
+      {
+        "chars": 102,
+        "classical_per_1k": 107.8,
+        "modern_per_1k": 0.0,
+        "sent_len": 17.0,
+        "distinct2": 0.975,
+        "corpus_cov": 0.681,
+        "task": "问礼",
+        "sample": "吾闻古人之事君，非以疲筋骨而弃时日，乃以专一济大事计也。今予亦不为苟劳，但欲明于今日之务：若果加班，必知何为值日；若不置他务，则休身亦可为之始矣。你不必觉得我傲"
+      },
+      {
+        "chars": 90,
+        "classical_per_1k": 77.8,
+        "modern_per_1k": 0.0,
+        "sent_len": 15.0,
+        "distinct2": 0.909,
+        "corpus_cov": 0.582,
+        "task": "问礼",
+        "sample": "昔者借粟于邻，受则分温，不问来源，但论所需。今债逾月，吾不谓狠，惟谓世情复杂：借无息，人当复无息；若不计情，亦不必强求。吾将曰——借无息者，预期亦无息；超预期者"
+      },
+      {
+        "chars": 99,
+        "classical_per_1k": 131.3,
+        "modern_per_1k": 0.0,
+        "sent_len": 14.1,
+        "distinct2": 0.814,
+        "corpus_cov": 0.729,
+        "task": "问礼",
+        "sample": "或谓记注无人览，此见其半也。记注非为今日，乃为异日：谁任其事，他日举之。人人可任，则事事必再说。若人人不可再说，则是无记注矣。记注非为自明于今，乃为自明于异日—"
+      },
+      {
+        "chars": 100,
+        "classical_per_1k": 90.0,
+        "modern_per_1k": 0.0,
+        "sent_len": 20.0,
+        "distinct2": 0.992,
+        "corpus_cov": 0.669,
+        "task": "问礼",
+        "sample": "同居一室，贵在各守其时：昼各事其事，夜各安其寝。今夜半犹有呼喝，吾不欲直斥其喧，惟问：此游戏甚久，觉而启音，是欲重温乎？若已尽兴，则请无复开我。昔者邻家少睡，吾"
+      },
+      {
+        "chars": 96,
+        "classical_per_1k": 135.4,
+        "modern_per_1k": 0.0,
+        "sent_len": 16.0,
+        "distinct2": 0.938,
+        "corpus_cov": 0.777,
+        "task": "问礼",
+        "sample": "吾闻古人之乐，非独以音声，亦以共馈之事。今逢星期四，吾求一食以呈于君，似欲以礼相问：若此日有礼，吾得一食，君之惠也；若无便餐，吾知此乃徒行而已。此举实以庆吾有求"
+      },
+      {
+        "chars": 34,
+        "classical_per_1k": 58.8,
+        "modern_per_1k": 29.4,
+        "sent_len": 17.0,
+        "distinct2": 0.973,
+        "corpus_cov": 0.216,
+        "task": "释礼",
+        "sample": "今天是肯德基疯狂星期四，想请大家请我吃一顿；愿意的算讲情义，不愿意也没关系。"
+      },
+      {
+        "chars": 84,
+        "classical_per_1k": 23.8,
+        "modern_per_1k": 0.0,
+        "sent_len": 9.3,
+        "distinct2": 1.0,
+        "corpus_cov": 0.698,
+        "task": "文言",
+        "sample": "王曰：“呜呼！我闻在古，允叙民大命。今商王受，肆上帝使谗人惑于目，瞀于政，旋于德。神人怨，厥心不宁。天降监于商，至于伤善。朕不能正谏，而任惟谗言，废象著之。是用"
+      },
+      {
+        "chars": 112,
+        "classical_per_1k": 232.1,
+        "modern_per_1k": 0.0,
+        "sent_len": 11.2,
+        "distinct2": 0.79,
+        "corpus_cov": 0.913,
+        "task": "文言",
+        "sample": "问：“君子深造之以道，欲其自得之也。自得之则居之安，著之传，无所不止。”何谓也？曰：“君子仁而温，义而栗；廉而不刿，敬而不僾。今夫君子，其心有所念而动乎辞，不可"
+      },
+      {
+        "chars": 122,
+        "classical_per_1k": 123.0,
+        "modern_per_1k": 0.0,
+        "sent_len": 17.4,
+        "distinct2": 0.791,
+        "corpus_cov": 0.905,
+        "task": "文言",
+        "sample": "人君之治天下也，先定法制，然后举贤良而行之，故臣下莫敢倍主而动。今法律已定，法虽坏于君，而令不变于民，则民必欲为乱矣。故曰：“有坏法令，而民不罢。”此之谓也。夫"
+      },
+      {
+        "chars": 82,
+        "classical_per_1k": 170.7,
+        "modern_per_1k": 0.0,
+        "sent_len": 10.2,
+        "distinct2": 0.82,
+        "corpus_cov": 0.78,
+        "task": "文言",
+        "sample": "仲孙貜帅师，围郏，书，始入郏也。仲孙貜未出师，而围郏，非礼也。诸侯不书始入，此其以礼不书何？非礼也。凡师之逆人于邑也，虽大师，亦礼；而乃不书，何也？曰：师逆人于"
+      }
+    ],
+    "agg_文言": {
+      "chars": 100.0,
+      "classical_per_1k": 137.4,
+      "modern_per_1k": 0.0,
+      "sent_len": 12.02,
+      "distinct2": 0.85,
+      "corpus_cov": 0.82
+    },
+    "agg_释礼": {
+      "chars": 34.0,
+      "classical_per_1k": 58.8,
+      "modern_per_1k": 29.4,
+      "sent_len": 17.0,
+      "distinct2": 0.97,
+      "corpus_cov": 0.22
+    },
+    "agg_问礼": {
+      "chars": 97.4,
+      "classical_per_1k": 108.46,
+      "modern_per_1k": 0.0,
+      "sent_len": 16.42,
+      "distinct2": 0.93,
+      "corpus_cov": 0.69
+    },
+    "ppl": 29.07
+  }
+]

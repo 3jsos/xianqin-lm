@@ -1,0 +1,118 @@
+# 先秦文言模型（xianqin-lm）
+
+参考 [`Aspirin0000/zhouli-translator`](https://github.com/Aspirin0000/zhouli-translator) 的产品形态，
+用先秦两汉典籍训练一个**写先秦文言**的模型：年代加权继续预训练 + 文言指令微调，
+最后以网页与 OpenAI 兼容接口提供「问礼 / 释礼」。
+
+```
+Wikisource API ─► 传世典籍 91 部
+        └──────► 金文/清华简/睡虎地/郭店 ─► 年代加权（西周6 > 春秋3 > 战国1.8 > 秦汉1）
+                                              │
+                                   CPT 4.32M tokens（Qwen3.5-2B, 4-bit LoRA）
+                                              │
+                     24 组文言种子 + 典籍仿写 ─► SFT 5,952 条
+                                              │
+                          /v1/chat/completions + 网页（问礼/释礼）
+```
+
+## 一键启动（网页版）
+
+双击 **`启动.bat`**，或：
+
+```bash
+python serve/web_server.py --port 8770 --open
+```
+
+打开 <http://127.0.0.1:8770>：问礼（现代话 → 先秦文言）、释礼（文言 → 人话），
+六辞气、三篇幅、礼帖导出。接口与配置见 [`docs/WEB.md`](docs/WEB.md)。
+
+
+## 功能
+
+**六辞气**（《孙子·军争》取象）：疾如风、徐如林、侵掠如火、不动如山、难知如阴、动如雷震；
+鼠标悬停或选中时，右侧显示一句白话说明。
+
+**三档篇幅**：片言（约100字，一段）、善哉问（约400字，两段）、大哉问（约800字，三至四段，
+不足 760 字自动续写）。
+
+**引文**：按主题从三礼（周礼/仪礼/礼记）短句索引中选一句，嵌入论证；大哉问再加一句
+四书五经（论语/孟子/大学/中庸/诗经/尚书/周易/左传）作比。
+
+**控制台** `/console`：打开前端、启停隧道、启停模型、开关公网、关闭服务、最近请求与引经记录。
+
+**共享**：`--host 0.0.0.0 --token` 局域网访问；公网隧道 + 公网开关 + 令牌三重控制。
+见 [docs/SHARE.md](docs/SHARE.md) 与 [docs/PUBLIC.md](docs/PUBLIC.md)。
+
+## 仓库结构（新增）
+
+```
+data/seed/     文言种子、六辞气种子、保主体三元组
+data/lexicon/  说文参照字表、现代名词映射、三礼短句、四书五经短句、主题索引
+docs/          TONES.md（六辞气）/ SUBJECT.md（主语）/ RHETORIC.md（赋比兴）/ PUBLIC.md
+```
+
+## 训练 / 复现
+
+```bash
+# 1) 语料
+python src/wikisource_scraper.py        # 91 部传世典籍（维基文库 API）
+python src/add_archaic.py               # 金文 22 器、清华简、睡虎地、郭店
+python src/build_corpus.py              # 年代标注 + 权重 + 按书切分
+python src/build_sft.py --style-rows 2400 --seed-repeat 24
+
+# 2) 两阶段训练（RTX 4060 Ti 8GB 实测：CPT ≈ 118 min，SFT ≈ 40 min）
+python train/train_cpt_fast.py --model-path data/models/Qwen3.5-2B \
+  --token-budget 4000000 --seq-len 256 --accum 4 --lr 2e-4 --out out/wenyan-cpt
+
+python train/train_sft_fast.py --model-path data/models/Qwen3.5-2B \
+  --init-adapter out/wenyan-cpt/adapter --seq-len 320 --lr 5e-5 --out out/wenyan-sft
+
+# 3) 评估
+python eval/generate.py --adapter out/wenyan-sft/adapter --out reports/samples_v2.json
+python eval/eval_style.py --adapter out/wenyan-sft/adapter \
+  --samples reports/samples_v2.json --label sft_v2
+```
+
+基座下载：`python src/download_model.py Qwen/Qwen3.5-2B data/models/Qwen3.5-2B`。
+
+## 两周语法规范
+
+以**西周+春秋 76.5 万字**为绝对参考，统计虚词、代词、否定词与句法格式（按每部书取中位数），
+写成 [docs/GRAMMAR.md](docs/GRAMMAR.md)；生成后用 serve/grammar.py 检查
+“你/他/的/了/被/们/这/那/吗”等晚出形式，命中则重试。统计表见
+[reports/grammar_stats.md](reports/grammar_stats.md)。
+
+## 结果
+
+见 [`reports/REPORT.md`](reports/REPORT.md)：
+
+| 指标 | v1（1.5B，白话） | v2（Qwen3.5-2B，文言） |
+| --- | --- | --- |
+| 问礼现代助词/千字 | 62.8 | **0.0** |
+| 问礼语料二元组覆盖率 | 0.38 | **0.69** |
+| 文言写作覆盖率 | 0.92（背诵原文） | 0.82（更多自拟） |
+
+## 目录
+
+```
+src/       抓取（维基文库）、出土文献、清洗与年代加权、SFT 构建
+train/     CPT/SFT 快速训练循环（Trainer 在此卡上慢 5 倍，已弃用）、基准脚本
+eval/      生成样例、文风指标、快速困惑度
+serve/     OpenAI 兼容服务 + 网页服务 + 提示词
+web/       前端（无框架，单页）
+docs/      DATA.md / GRAMMAR.md / SUBJECT.md / RHETORIC.md / MODEL_CARD.md / WEB.md / SHARE.md（局域网共享）/ PUBLIC.md（有限公网）/ INTEGRATION.md
+reports/   训练日志、样例、评估 JSON、REPORT.md
+```
+
+## 数据来源与合规
+
+ctext.org 明确禁止抓取（并会对爬虫返回损坏数据），`library.pl` 与 `ctext-downloader`
+只能拿到影印 PDF。因此语料改用**中文维基文库**（CC BY-SA 3.0）的同一批典籍，
+并用 22 次、间隔 7 秒的 ctext 小样本做核对（核心经典 5-gram 重合度 90%+）。
+详见 [`docs/DATA.md`](docs/DATA.md)。
+
+## 许可
+
+- 代码：MIT。
+- 语料：中文维基文库，CC BY-SA 3.0。
+- 基座：Qwen3.5-2B，遵循其许可。

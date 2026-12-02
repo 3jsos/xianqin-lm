@@ -1,0 +1,1476 @@
+{
+  "by_era": {
+    "春秋": {
+      "clauses": 79801,
+      "overt_subject": 0.698,
+      "zero_subject": 0.302,
+      "pronoun_share": 0.039,
+      "types": {
+        "nominal": 0.649,
+        "zero": 0.302,
+        "pronoun": 0.039,
+        "zhe": 0.008,
+        "suo": 0.002
+      }
+    },
+    "战国": {
+      "clauses": 221929,
+      "overt_subject": 0.709,
+      "zero_subject": 0.291,
+      "pronoun_share": 0.071,
+      "types": {
+        "nominal": 0.607,
+        "zero": 0.291,
+        "pronoun": 0.071,
+        "zhe": 0.027,
+        "suo": 0.005
+      }
+    },
+    "秦汉": {
+      "clauses": 671823,
+      "overt_subject": 0.74,
+      "zero_subject": 0.26,
+      "pronoun_share": 0.043,
+      "types": {
+        "nominal": 0.68,
+        "zero": 0.26,
+        "pronoun": 0.043,
+        "suo": 0.004,
+        "zhe": 0.014
+      }
+    },
+    "秦": {
+      "clauses": 21785,
+      "overt_subject": 0.691,
+      "zero_subject": 0.309,
+      "pronoun_share": 0.073,
+      "types": {
+        "nominal": 0.589,
+        "pronoun": 0.073,
+        "zero": 0.309,
+        "zhe": 0.022,
+        "suo": 0.006
+      }
+    },
+    "西周": {
+      "clauses": 29531,
+      "overt_subject": 0.807,
+      "zero_subject": 0.193,
+      "pronoun_share": 0.066,
+      "types": {
+        "nominal": 0.738,
+        "zero": 0.193,
+        "pronoun": 0.066,
+        "zhe": 0.002,
+        "suo": 0.001
+      }
+    }
+  },
+  "by_book": {
+    "论语": {
+      "clauses": 3938,
+      "overt_subject": 0.745,
+      "zero_subject": 0.255,
+      "pronoun_share": 0.065,
+      "types": {
+        "nominal": 0.664,
+        "zero": 0.255,
+        "pronoun": 0.065,
+        "zhe": 0.015,
+        "suo": 0.001
+      }
+    },
+    "孟子": {
+      "clauses": 6342,
+      "overt_subject": 0.69,
+      "zero_subject": 0.31,
+      "pronoun_share": 0.074,
+      "types": {
+        "nominal": 0.584,
+        "zero": 0.31,
+        "pronoun": 0.074,
+        "zhe": 0.029,
+        "suo": 0.003
+      }
+    },
+    "礼记": {
+      "clauses": 22138,
+      "overt_subject": 0.722,
+      "zero_subject": 0.278,
+      "pronoun_share": 0.057,
+      "types": {
+        "nominal": 0.639,
+        "zero": 0.278,
+        "zhe": 0.018,
+        "suo": 0.008,
+        "pronoun": 0.057
+      }
+    },
+    "说苑": {
+      "clauses": 20225,
+      "overt_subject": 0.72,
+      "zero_subject": 0.28,
+      "pronoun_share": 0.073,
+      "types": {
+        "nominal": 0.626,
+        "zero": 0.28,
+        "pronoun": 0.073,
+        "suo": 0.004,
+        "zhe": 0.018
+      }
+    },
+    "春秋繁露": {
+      "clauses": 11666,
+      "overt_subject": 0.678,
+      "zero_subject": 0.322,
+      "pronoun_share": 0.064,
+      "types": {
+        "nominal": 0.581,
+        "zero": 0.322,
+        "pronoun": 0.064,
+        "zhe": 0.025,
+        "suo": 0.008
+      }
+    },
+    "韩诗外传": {
+      "clauses": 9509,
+      "overt_subject": 0.695,
+      "zero_subject": 0.305,
+      "pronoun_share": 0.071,
+      "types": {
+        "nominal": 0.602,
+        "zhe": 0.018,
+        "zero": 0.305,
+        "pronoun": 0.071,
+        "suo": 0.004
+      }
+    },
+    "荀子": {
+      "clauses": 14297,
+      "overt_subject": 0.66,
+      "zero_subject": 0.34,
+      "pronoun_share": 0.076,
+      "types": {
+        "nominal": 0.552,
+        "zero": 0.34,
+        "pronoun": 0.076,
+        "zhe": 0.025,
+        "suo": 0.007
+      }
+    },
+    "大戴礼记": {
+      "clauses": 7938,
+      "overt_subject": 0.719,
+      "zero_subject": 0.281,
+      "pronoun_share": 0.062,
+      "types": {
+        "nominal": 0.615,
+        "pronoun": 0.062,
+        "zero": 0.281,
+        "suo": 0.008,
+        "zhe": 0.033
+      }
+    },
+    "白虎通德论": {
+      "clauses": 8993,
+      "overt_subject": 0.745,
+      "zero_subject": 0.255,
+      "pronoun_share": 0.028,
+      "types": {
+        "nominal": 0.665,
+        "zhe": 0.034,
+        "zero": 0.255,
+        "suo": 0.019,
+        "pronoun": 0.028
+      }
+    },
+    "扬子法言": {
+      "clauses": 3119,
+      "overt_subject": 0.771,
+      "zero_subject": 0.229,
+      "pronoun_share": 0.043,
+      "types": {
+        "zero": 0.229,
+        "nominal": 0.707,
+        "pronoun": 0.043,
+        "zhe": 0.018,
+        "suo": 0.003
+      }
+    },
+    "孔子家语": {
+      "clauses": 11307,
+      "overt_subject": 0.697,
+      "zero_subject": 0.303,
+      "pronoun_share": 0.078,
+      "types": {
+        "nominal": 0.592,
+        "zero": 0.303,
+        "pronoun": 0.078,
+        "zhe": 0.019,
+        "suo": 0.008
+      }
+    },
+    "潜夫论": {
+      "clauses": 9416,
+      "overt_subject": 0.69,
+      "zero_subject": 0.31,
+      "pronoun_share": 0.062,
+      "types": {
+        "zhe": 0.018,
+        "nominal": 0.605,
+        "zero": 0.31,
+        "pronoun": 0.062,
+        "suo": 0.004
+      }
+    },
+    "太玄经": {
+      "clauses": 6413,
+      "overt_subject": 0.859,
+      "zero_subject": 0.141,
+      "pronoun_share": 0.018,
+      "types": {
+        "nominal": 0.836,
+        "zero": 0.141,
+        "pronoun": 0.018,
+        "suo": 0.001,
+        "zhe": 0.004
+      }
+    },
+    "风俗通义": {
+      "clauses": 6736,
+      "overt_subject": 0.761,
+      "zero_subject": 0.239,
+      "pronoun_share": 0.045,
+      "types": {
+        "nominal": 0.703,
+        "zero": 0.239,
+        "pronoun": 0.045,
+        "suo": 0.003,
+        "zhe": 0.01
+      }
+    },
+    "孔丛子": {
+      "clauses": 4505,
+      "overt_subject": 0.677,
+      "zero_subject": 0.323,
+      "pronoun_share": 0.076,
+      "types": {
+        "zero": 0.323,
+        "nominal": 0.58,
+        "pronoun": 0.076,
+        "zhe": 0.015,
+        "suo": 0.006
+      }
+    },
+    "申鉴": {
+      "clauses": 2245,
+      "overt_subject": 0.675,
+      "zero_subject": 0.325,
+      "pronoun_share": 0.056,
+      "types": {
+        "zero": 0.325,
+        "nominal": 0.598,
+        "pronoun": 0.056,
+        "zhe": 0.016,
+        "suo": 0.004
+      }
+    },
+    "新语": {
+      "clauses": 1928,
+      "overt_subject": 0.688,
+      "zero_subject": 0.312,
+      "pronoun_share": 0.017,
+      "types": {
+        "nominal": 0.658,
+        "zero": 0.312,
+        "suo": 0.005,
+        "zhe": 0.008,
+        "pronoun": 0.017
+      }
+    },
+    "独断": {
+      "clauses": 1693,
+      "overt_subject": 0.807,
+      "zero_subject": 0.193,
+      "pronoun_share": 0.044,
+      "types": {
+        "nominal": 0.741,
+        "zero": 0.193,
+        "pronoun": 0.044,
+        "suo": 0.007,
+        "zhe": 0.015
+      }
+    },
+    "蔡中郎集": {
+      "clauses": 11408,
+      "overt_subject": 0.783,
+      "zero_subject": 0.217,
+      "pronoun_share": 0.031,
+      "types": {
+        "nominal": 0.741,
+        "pronoun": 0.031,
+        "zero": 0.217,
+        "zhe": 0.008,
+        "suo": 0.004
+      }
+    },
+    "墨子": {
+      "clauses": 13642,
+      "overt_subject": 0.668,
+      "zero_subject": 0.332,
+      "pronoun_share": 0.082,
+      "types": {
+        "nominal": 0.556,
+        "zero": 0.332,
+        "suo": 0.003,
+        "zhe": 0.026,
+        "pronoun": 0.082
+      }
+    },
+    "列子": {
+      "clauses": 5961,
+      "overt_subject": 0.711,
+      "zero_subject": 0.289,
+      "pronoun_share": 0.083,
+      "types": {
+        "nominal": 0.598,
+        "zero": 0.289,
+        "pronoun": 0.083,
+        "zhe": 0.028,
+        "suo": 0.002
+      }
+    },
+    "鶡冠子": {
+      "clauses": 2969,
+      "overt_subject": 0.716,
+      "zero_subject": 0.284,
+      "pronoun_share": 0.055,
+      "types": {
+        "zhe": 0.03,
+        "nominal": 0.624,
+        "zero": 0.284,
+        "suo": 0.007,
+        "pronoun": 0.055
+      }
+    },
+    "文子": {
+      "clauses": 7800,
+      "overt_subject": 0.669,
+      "zero_subject": 0.331,
+      "pronoun_share": 0.041,
+      "types": {
+        "nominal": 0.596,
+        "zero": 0.331,
+        "pronoun": 0.041,
+        "zhe": 0.027,
+        "suo": 0.006
+      }
+    },
+    "列仙传": {
+      "clauses": 2005,
+      "overt_subject": 0.771,
+      "zero_subject": 0.229,
+      "pronoun_share": 0.017,
+      "types": {
+        "zhe": 0.034,
+        "nominal": 0.717,
+        "zero": 0.229,
+        "pronoun": 0.017,
+        "suo": 0.002
+      }
+    },
+    "商君书": {
+      "clauses": 3851,
+      "overt_subject": 0.6,
+      "zero_subject": 0.4,
+      "pronoun_share": 0.052,
+      "types": {
+        "nominal": 0.505,
+        "zero": 0.4,
+        "zhe": 0.039,
+        "suo": 0.003,
+        "pronoun": 0.052
+      }
+    },
+    "慎子": {
+      "clauses": 915,
+      "overt_subject": 0.586,
+      "zero_subject": 0.414,
+      "pronoun_share": 0.046,
+      "types": {
+        "nominal": 0.499,
+        "zero": 0.414,
+        "pronoun": 0.046,
+        "suo": 0.015,
+        "zhe": 0.025
+      }
+    },
+    "管子": {
+      "clauses": 24691,
+      "overt_subject": 0.675,
+      "zero_subject": 0.325,
+      "pronoun_share": 0.06,
+      "types": {
+        "nominal": 0.583,
+        "zero": 0.325,
+        "pronoun": 0.06,
+        "suo": 0.006,
+        "zhe": 0.027
+      }
+    },
+    "六韬": {
+      "clauses": 3630,
+      "overt_subject": 0.762,
+      "zero_subject": 0.238,
+      "pronoun_share": 0.055,
+      "types": {
+        "nominal": 0.662,
+        "zero": 0.238,
+        "pronoun": 0.055,
+        "zhe": 0.036,
+        "suo": 0.009
+      }
+    },
+    "司马法": {
+      "clauses": 833,
+      "overt_subject": 0.727,
+      "zero_subject": 0.273,
+      "pronoun_share": 0.049,
+      "types": {
+        "nominal": 0.67,
+        "zero": 0.273,
+        "pronoun": 0.049,
+        "suo": 0.008
+      }
+    },
+    "三略": {
+      "clauses": 917,
+      "overt_subject": 0.607,
+      "zero_subject": 0.393,
+      "pronoun_share": 0.032,
+      "types": {
+        "zero": 0.393,
+        "nominal": 0.549,
+        "zhe": 0.025,
+        "pronoun": 0.032,
+        "suo": 0.002
+      }
+    },
+    "九章算术": {
+      "clauses": 3620,
+      "overt_subject": 0.72,
+      "zero_subject": 0.28,
+      "pronoun_share": 0.02,
+      "types": {
+        "nominal": 0.694,
+        "zero": 0.28,
+        "pronoun": 0.02,
+        "suo": 0.002,
+        "zhe": 0.004
+      }
+    },
+    "孙子算经": {
+      "clauses": 1790,
+      "overt_subject": 0.755,
+      "zero_subject": 0.245,
+      "pronoun_share": 0.008,
+      "types": {
+        "nominal": 0.734,
+        "zero": 0.245,
+        "zhe": 0.011,
+        "pronoun": 0.008,
+        "suo": 0.001
+      }
+    },
+    "周髀算经": {
+      "clauses": 883,
+      "overt_subject": 0.702,
+      "zero_subject": 0.298,
+      "pronoun_share": 0.063,
+      "types": {
+        "nominal": 0.624,
+        "zero": 0.298,
+        "pronoun": 0.063,
+        "zhe": 0.012,
+        "suo": 0.002
+      }
+    },
+    "淮南子": {
+      "clauses": 25505,
+      "overt_subject": 0.677,
+      "zero_subject": 0.323,
+      "pronoun_share": 0.058,
+      "types": {
+        "pronoun": 0.058,
+        "nominal": 0.587,
+        "zero": 0.323,
+        "suo": 0.008,
+        "zhe": 0.024
+      }
+    },
+    "吕氏春秋": {
+      "clauses": 17929,
+      "overt_subject": 0.695,
+      "zero_subject": 0.305,
+      "pronoun_share": 0.078,
+      "types": {
+        "nominal": 0.59,
+        "pronoun": 0.078,
+        "zero": 0.305,
+        "zhe": 0.02,
+        "suo": 0.007
+      }
+    },
+    "邓析子": {
+      "clauses": 651,
+      "overt_subject": 0.637,
+      "zero_subject": 0.363,
+      "pronoun_share": 0.051,
+      "types": {
+        "nominal": 0.548,
+        "zero": 0.363,
+        "pronoun": 0.051,
+        "zhe": 0.034,
+        "suo": 0.005
+      }
+    },
+    "史记": {
+      "clauses": 93939,
+      "overt_subject": 0.722,
+      "zero_subject": 0.278,
+      "pronoun_share": 0.048,
+      "types": {
+        "nominal": 0.659,
+        "pronoun": 0.048,
+        "zero": 0.278,
+        "zhe": 0.012,
+        "suo": 0.003
+      }
+    },
+    "春秋左传": {
+      "clauses": 18477,
+      "overt_subject": 0.735,
+      "zero_subject": 0.265,
+      "pronoun_share": 0.038,
+      "types": {
+        "nominal": 0.693,
+        "zero": 0.265,
+        "pronoun": 0.038,
+        "suo": 0.002,
+        "zhe": 0.003
+      }
+    },
+    "逸周书": {
+      "clauses": 7152,
+      "overt_subject": 0.803,
+      "zero_subject": 0.197,
+      "pronoun_share": 0.066,
+      "types": {
+        "nominal": 0.731,
+        "zero": 0.197,
+        "pronoun": 0.066,
+        "zhe": 0.006,
+        "suo": 0.0
+      }
+    },
+    "晏子春秋": {
+      "clauses": 8048,
+      "overt_subject": 0.703,
+      "zero_subject": 0.297,
+      "pronoun_share": 0.061,
+      "types": {
+        "nominal": 0.625,
+        "zero": 0.297,
+        "zhe": 0.015,
+        "pronoun": 0.061,
+        "suo": 0.002
+      }
+    },
+    "吴越春秋": {
+      "clauses": 7713,
+      "overt_subject": 0.743,
+      "zero_subject": 0.257,
+      "pronoun_share": 0.055,
+      "types": {
+        "nominal": 0.674,
+        "zero": 0.257,
+        "pronoun": 0.055,
+        "zhe": 0.013,
+        "suo": 0.001
+      }
+    },
+    "越绝书": {
+      "clauses": 6417,
+      "overt_subject": 0.752,
+      "zero_subject": 0.248,
+      "pronoun_share": 0.051,
+      "types": {
+        "nominal": 0.674,
+        "zero": 0.248,
+        "pronoun": 0.051,
+        "zhe": 0.027,
+        "suo": 0.001
+      }
+    },
+    "盐铁论": {
+      "clauses": 9269,
+      "overt_subject": 0.697,
+      "zero_subject": 0.303,
+      "pronoun_share": 0.035,
+      "types": {
+        "nominal": 0.646,
+        "zero": 0.303,
+        "pronoun": 0.035,
+        "suo": 0.004,
+        "zhe": 0.011
+      }
+    },
+    "春秋公羊传": {
+      "clauses": 2783,
+      "overt_subject": 0.926,
+      "zero_subject": 0.074,
+      "pronoun_share": 0.004,
+      "types": {
+        "nominal": 0.922,
+        "zero": 0.074,
+        "pronoun": 0.004
+      }
+    },
+    "汉书": {
+      "clauses": 127226,
+      "overt_subject": 0.753,
+      "zero_subject": 0.247,
+      "pronoun_share": 0.039,
+      "types": {
+        "nominal": 0.702,
+        "pronoun": 0.039,
+        "zero": 0.247,
+        "zhe": 0.009,
+        "suo": 0.003
+      }
+    },
+    "前汉纪": {
+      "clauses": 33759,
+      "overt_subject": 0.737,
+      "zero_subject": 0.263,
+      "pronoun_share": 0.038,
+      "types": {
+        "nominal": 0.684,
+        "zero": 0.263,
+        "pronoun": 0.038,
+        "zhe": 0.011,
+        "suo": 0.004
+      }
+    },
+    "东观汉记": {
+      "clauses": 715,
+      "overt_subject": 0.845,
+      "zero_subject": 0.155,
+      "pronoun_share": 0.028,
+      "types": {
+        "nominal": 0.81,
+        "zero": 0.155,
+        "pronoun": 0.028,
+        "zhe": 0.006,
+        "suo": 0.001
+      }
+    },
+    "穆天子传": {
+      "clauses": 1346,
+      "overt_subject": 0.779,
+      "zero_subject": 0.221,
+      "pronoun_share": 0.048,
+      "types": {
+        "zero": 0.221,
+        "nominal": 0.731,
+        "pronoun": 0.048,
+        "zhe": 0.001
+      }
+    },
+    "古三坟": {
+      "clauses": 820,
+      "overt_subject": 0.833,
+      "zero_subject": 0.167,
+      "pronoun_share": 0.033,
+      "types": {
+        "nominal": 0.788,
+        "zero": 0.167,
+        "pronoun": 0.033,
+        "zhe": 0.012
+      }
+    },
+    "燕丹子": {
+      "clauses": 587,
+      "overt_subject": 0.767,
+      "zero_subject": 0.233,
+      "pronoun_share": 0.039,
+      "types": {
+        "nominal": 0.712,
+        "pronoun": 0.039,
+        "zero": 0.233,
+        "zhe": 0.015
+      }
+    },
+    "西京杂记": {
+      "clauses": 2622,
+      "overt_subject": 0.776,
+      "zero_subject": 0.224,
+      "pronoun_share": 0.037,
+      "types": {
+        "nominal": 0.73,
+        "zero": 0.224,
+        "pronoun": 0.037,
+        "zhe": 0.007,
+        "suo": 0.002
+      }
+    },
+    "诗经": {
+      "clauses": 10089,
+      "overt_subject": 0.824,
+      "zero_subject": 0.176,
+      "pronoun_share": 0.061,
+      "types": {
+        "nominal": 0.761,
+        "zero": 0.176,
+        "pronoun": 0.061,
+        "suo": 0.001,
+        "zhe": 0.001
+      }
+    },
+    "尚书": {
+      "clauses": 6478,
+      "overt_subject": 0.801,
+      "zero_subject": 0.199,
+      "pronoun_share": 0.099,
+      "types": {
+        "zero": 0.199,
+        "nominal": 0.701,
+        "pronoun": 0.099,
+        "suo": 0.0,
+        "zhe": 0.0
+      }
+    },
+    "楚辞": {
+      "clauses": 1977,
+      "overt_subject": 0.844,
+      "zero_subject": 0.156,
+      "pronoun_share": 0.025,
+      "types": {
+        "nominal": 0.818,
+        "zero": 0.156,
+        "pronoun": 0.025,
+        "suo": 0.001,
+        "zhe": 0.001
+      }
+    },
+    "仪礼": {
+      "clauses": 13647,
+      "overt_subject": 0.797,
+      "zero_subject": 0.203,
+      "pronoun_share": 0.011,
+      "types": {
+        "nominal": 0.779,
+        "zero": 0.203,
+        "pronoun": 0.011,
+        "zhe": 0.007,
+        "suo": 0.0
+      }
+    },
+    "山海经": {
+      "clauses": 6604,
+      "overt_subject": 0.747,
+      "zero_subject": 0.253,
+      "pronoun_share": 0.24,
+      "types": {
+        "zero": 0.253,
+        "nominal": 0.502,
+        "pronoun": 0.24,
+        "zhe": 0.004,
+        "suo": 0.001
+      }
+    },
+    "焦氏易林": {
+      "clauses": 1138,
+      "overt_subject": 0.812,
+      "zero_subject": 0.188,
+      "pronoun_share": 0.003,
+      "types": {
+        "nominal": 0.806,
+        "zero": 0.188,
+        "pronoun": 0.003,
+        "suo": 0.004
+      }
+    },
+    "京氏易传": {
+      "clauses": 2553,
+      "overt_subject": 0.831,
+      "zero_subject": 0.169,
+      "pronoun_share": 0.014,
+      "types": {
+        "nominal": 0.814,
+        "zero": 0.169,
+        "pronoun": 0.014,
+        "zhe": 0.003
+      }
+    },
+    "尔雅": {
+      "clauses": 1569,
+      "overt_subject": 0.943,
+      "zero_subject": 0.057,
+      "pronoun_share": 0.038,
+      "types": {
+        "nominal": 0.895,
+        "pronoun": 0.038,
+        "zero": 0.057,
+        "zhe": 0.009,
+        "suo": 0.002
+      }
+    },
+    "释名": {
+      "clauses": 3150,
+      "overt_subject": 0.823,
+      "zero_subject": 0.177,
+      "pronoun_share": 0.027,
+      "types": {
+        "zero": 0.177,
+        "nominal": 0.782,
+        "suo": 0.011,
+        "pronoun": 0.027,
+        "zhe": 0.003
+      }
+    },
+    "方言": {
+      "clauses": 1820,
+      "overt_subject": 0.855,
+      "zero_subject": 0.145,
+      "pronoun_share": 0.036,
+      "types": {
+        "zero": 0.145,
+        "nominal": 0.811,
+        "pronoun": 0.036,
+        "suo": 0.004,
+        "zhe": 0.004
+      }
+    },
+    "急就篇": {
+      "clauses": 2411,
+      "overt_subject": 0.759,
+      "zero_subject": 0.241,
+      "pronoun_share": 0.046,
+      "types": {
+        "zhe": 0.016,
+        "pronoun": 0.046,
+        "nominal": 0.691,
+        "zero": 0.241,
+        "suo": 0.005
+      }
+    },
+    "黄帝内经": {
+      "clauses": 30651,
+      "overt_subject": 0.794,
+      "zero_subject": 0.206,
+      "pronoun_share": 0.076,
+      "types": {
+        "nominal": 0.661,
+        "zero": 0.206,
+        "pronoun": 0.076,
+        "zhe": 0.053,
+        "suo": 0.004
+      }
+    },
+    "金匮要略": {
+      "clauses": 4620,
+      "overt_subject": 0.806,
+      "zero_subject": 0.194,
+      "pronoun_share": 0.047,
+      "types": {
+        "nominal": 0.7,
+        "zero": 0.194,
+        "pronoun": 0.047,
+        "zhe": 0.06,
+        "suo": 0.0
+      }
+    },
+    "新书": {
+      "clauses": 7281,
+      "overt_subject": 0.665,
+      "zero_subject": 0.335,
+      "pronoun_share": 0.058,
+      "types": {
+        "nominal": 0.581,
+        "zero": 0.335,
+        "pronoun": 0.058,
+        "zhe": 0.02,
+        "suo": 0.005
+      }
+    },
+    "新序": {
+      "clauses": 9153,
+      "overt_subject": 0.708,
+      "zero_subject": 0.292,
+      "pronoun_share": 0.069,
+      "types": {
+        "nominal": 0.621,
+        "zero": 0.292,
+        "pronoun": 0.069,
+        "zhe": 0.015,
+        "suo": 0.002
+      }
+    },
+    "论衡": {
+      "clauses": 40697,
+      "overt_subject": 0.697,
+      "zero_subject": 0.303,
+      "pronoun_share": 0.036,
+      "types": {
+        "nominal": 0.645,
+        "zero": 0.303,
+        "suo": 0.002,
+        "pronoun": 0.036,
+        "zhe": 0.013
+      }
+    },
+    "庄子": {
+      "clauses": 12940,
+      "overt_subject": 0.65,
+      "zero_subject": 0.35,
+      "pronoun_share": 0.099,
+      "types": {
+        "nominal": 0.524,
+        "zero": 0.35,
+        "pronoun": 0.099,
+        "suo": 0.002,
+        "zhe": 0.025
+      }
+    },
+    "道德经": {
+      "clauses": 1039,
+      "overt_subject": 0.657,
+      "zero_subject": 0.343,
+      "pronoun_share": 0.135,
+      "types": {
+        "nominal": 0.507,
+        "zero": 0.343,
+        "pronoun": 0.135,
+        "zhe": 0.015
+      }
+    },
+    "韩非子": {
+      "clauses": 19405,
+      "overt_subject": 0.649,
+      "zero_subject": 0.351,
+      "pronoun_share": 0.069,
+      "types": {
+        "nominal": 0.549,
+        "zero": 0.351,
+        "pronoun": 0.069,
+        "zhe": 0.026,
+        "suo": 0.005
+      }
+    },
+    "吴子": {
+      "clauses": 1052,
+      "overt_subject": 0.717,
+      "zero_subject": 0.283,
+      "pronoun_share": 0.065,
+      "types": {
+        "nominal": 0.625,
+        "zero": 0.283,
+        "pronoun": 0.065,
+        "zhe": 0.016,
+        "suo": 0.01
+      }
+    },
+    "鬼谷子": {
+      "clauses": 2265,
+      "overt_subject": 0.643,
+      "zero_subject": 0.357,
+      "pronoun_share": 0.062,
+      "types": {
+        "nominal": 0.523,
+        "zero": 0.357,
+        "pronoun": 0.062,
+        "zhe": 0.053,
+        "suo": 0.005
+      }
+    },
+    "列女传": {
+      "clauses": 7932,
+      "overt_subject": 0.716,
+      "zero_subject": 0.284,
+      "pronoun_share": 0.071,
+      "types": {
+        "nominal": 0.621,
+        "zero": 0.284,
+        "zhe": 0.021,
+        "pronoun": 0.071,
+        "suo": 0.004
+      }
+    },
+    "春秋谷梁传": {
+      "clauses": 7755,
+      "overt_subject": 0.766,
+      "zero_subject": 0.234,
+      "pronoun_share": 0.061,
+      "types": {
+        "nominal": 0.69,
+        "zero": 0.234,
+        "pronoun": 0.061,
+        "zhe": 0.013,
+        "suo": 0.003
+      }
+    },
+    "后汉书": {
+      "clauses": 142709,
+      "overt_subject": 0.772,
+      "zero_subject": 0.228,
+      "pronoun_share": 0.028,
+      "types": {
+        "nominal": 0.732,
+        "zero": 0.228,
+        "pronoun": 0.028,
+        "zhe": 0.009,
+        "suo": 0.003
+      }
+    },
+    "说文解字": {
+      "clauses": 18577,
+      "overt_subject": 0.592,
+      "zero_subject": 0.408,
+      "pronoun_share": 0.009,
+      "types": {
+        "nominal": 0.573,
+        "zero": 0.408,
+        "zhe": 0.007,
+        "pronoun": 0.009,
+        "suo": 0.003
+      }
+    },
+    "难经": {
+      "clauses": 2360,
+      "overt_subject": 0.774,
+      "zero_subject": 0.226,
+      "pronoun_share": 0.079,
+      "types": {
+        "nominal": 0.619,
+        "zero": 0.226,
+        "zhe": 0.071,
+        "pronoun": 0.079,
+        "suo": 0.004
+      }
+    },
+    "伤寒论": {
+      "clauses": 6842,
+      "overt_subject": 0.782,
+      "zero_subject": 0.218,
+      "pronoun_share": 0.046,
+      "types": {
+        "nominal": 0.663,
+        "zero": 0.218,
+        "pronoun": 0.046,
+        "suo": 0.0,
+        "zhe": 0.072
+      }
+    },
+    "国语": {
+      "clauses": 14293,
+      "overt_subject": 0.686,
+      "zero_subject": 0.314,
+      "pronoun_share": 0.076,
+      "types": {
+        "nominal": 0.6,
+        "zero": 0.314,
+        "pronoun": 0.076,
+        "suo": 0.003,
+        "zhe": 0.007
+      }
+    },
+    "公孙龙子": {
+      "clauses": 654,
+      "overt_subject": 0.552,
+      "zero_subject": 0.448,
+      "pronoun_share": 0.092,
+      "types": {
+        "nominal": 0.417,
+        "zero": 0.448,
+        "zhe": 0.037,
+        "pronoun": 0.092,
+        "suo": 0.006
+      }
+    },
+    "孙子兵法": {
+      "clauses": 1782,
+      "overt_subject": 0.647,
+      "zero_subject": 0.353,
+      "pronoun_share": 0.068,
+      "types": {
+        "nominal": 0.525,
+        "zero": 0.353,
+        "zhe": 0.051,
+        "pronoun": 0.068,
+        "suo": 0.003
+      }
+    },
+    "尹文子": {
+      "clauses": 1284,
+      "overt_subject": 0.637,
+      "zero_subject": 0.363,
+      "pronoun_share": 0.051,
+      "types": {
+        "nominal": 0.548,
+        "pronoun": 0.051,
+        "zero": 0.363,
+        "suo": 0.012,
+        "zhe": 0.026
+      }
+    },
+    "周易": {
+      "clauses": 4859,
+      "overt_subject": 0.779,
+      "zero_subject": 0.221,
+      "pronoun_share": 0.032,
+      "types": {
+        "nominal": 0.742,
+        "pronoun": 0.032,
+        "zero": 0.221,
+        "zhe": 0.002,
+        "suo": 0.002
+      }
+    },
+    "周礼": {
+      "clauses": 11288,
+      "overt_subject": 0.759,
+      "zero_subject": 0.241,
+      "pronoun_share": 0.027,
+      "types": {
+        "nominal": 0.717,
+        "zero": 0.241,
+        "pronoun": 0.027,
+        "zhe": 0.016,
+        "suo": 0.0
+      }
+    },
+    "金文": {
+      "clauses": 953,
+      "overt_subject": 0.846,
+      "zero_subject": 0.154,
+      "pronoun_share": 0.064,
+      "types": {
+        "nominal": 0.782,
+        "pronoun": 0.064,
+        "zero": 0.154
+      }
+    },
+    "清华简": {
+      "clauses": 11733,
+      "overt_subject": 0.736,
+      "zero_subject": 0.264,
+      "pronoun_share": 0.066,
+      "types": {
+        "nominal": 0.665,
+        "zero": 0.264,
+        "pronoun": 0.066,
+        "zhe": 0.003,
+        "suo": 0.002
+      }
+    },
+    "睡虎地秦简": {
+      "clauses": 3856,
+      "overt_subject": 0.674,
+      "zero_subject": 0.326,
+      "pronoun_share": 0.051,
+      "types": {
+        "nominal": 0.585,
+        "zero": 0.326,
+        "pronoun": 0.051,
+        "zhe": 0.035,
+        "suo": 0.003
+      }
+    },
+    "郭店楚简": {
+      "clauses": 3318,
+      "overt_subject": 0.681,
+      "zero_subject": 0.319,
+      "pronoun_share": 0.067,
+      "types": {
+        "nominal": 0.563,
+        "zero": 0.319,
+        "pronoun": 0.067,
+        "zhe": 0.046,
+        "suo": 0.005
+      }
+    }
+  },
+  "median_overt": {
+    "西周": 0.803,
+    "春秋": 0.703,
+    "战国": 0.711,
+    "秦汉": 0.752
+  },
+  "pronouns_by_era": {
+    "春秋": [
+      [
+        "其",
+        1100
+      ],
+      [
+        "吾",
+        640
+      ],
+      [
+        "是",
+        618
+      ],
+      [
+        "我",
+        198
+      ],
+      [
+        "此",
+        174
+      ],
+      [
+        "女",
+        117
+      ],
+      [
+        "余",
+        61
+      ],
+      [
+        "彼",
+        53
+      ],
+      [
+        "尔",
+        38
+      ],
+      [
+        "予",
+        37
+      ],
+      [
+        "斯",
+        33
+      ],
+      [
+        "汝",
+        17
+      ]
+    ],
+    "战国": [
+      [
+        "其",
+        6831
+      ],
+      [
+        "是",
+        3608
+      ],
+      [
+        "此",
+        2381
+      ],
+      [
+        "吾",
+        1103
+      ],
+      [
+        "我",
+        409
+      ],
+      [
+        "彼",
+        402
+      ],
+      [
+        "女",
+        202
+      ],
+      [
+        "余",
+        186
+      ],
+      [
+        "汝",
+        151
+      ],
+      [
+        "予",
+        140
+      ],
+      [
+        "之",
+        71
+      ],
+      [
+        "斯",
+        65
+      ]
+    ],
+    "秦汉": [
+      [
+        "其",
+        10569
+      ],
+      [
+        "是",
+        6530
+      ],
+      [
+        "此",
+        4377
+      ],
+      [
+        "吾",
+        2764
+      ],
+      [
+        "我",
+        917
+      ],
+      [
+        "朕",
+        601
+      ],
+      [
+        "余",
+        570
+      ],
+      [
+        "女",
+        521
+      ],
+      [
+        "彼",
+        393
+      ],
+      [
+        "汝",
+        367
+      ],
+      [
+        "斯",
+        285
+      ],
+      [
+        "予",
+        278
+      ]
+    ],
+    "秦": [
+      [
+        "其",
+        784
+      ],
+      [
+        "此",
+        311
+      ],
+      [
+        "是",
+        256
+      ],
+      [
+        "吾",
+        126
+      ],
+      [
+        "我",
+        51
+      ],
+      [
+        "女",
+        18
+      ],
+      [
+        "余",
+        17
+      ],
+      [
+        "之",
+        15
+      ],
+      [
+        "彼",
+        7
+      ],
+      [
+        "汝",
+        7
+      ],
+      [
+        "兹",
+        3
+      ],
+      [
+        "予",
+        1
+      ]
+    ],
+    "西周": [
+      [
+        "其",
+        509
+      ],
+      [
+        "我",
+        325
+      ],
+      [
+        "予",
+        199
+      ],
+      [
+        "汝",
+        181
+      ],
+      [
+        "是",
+        172
+      ],
+      [
+        "尔",
+        154
+      ],
+      [
+        "彼",
+        93
+      ],
+      [
+        "朕",
+        71
+      ],
+      [
+        "此",
+        62
+      ],
+      [
+        "余",
+        44
+      ],
+      [
+        "女",
+        39
+      ],
+      [
+        "兹",
+        38
+      ]
+    ]
+  },
+  "wo_subject": {
+    "春秋": 611,
+    "战国": 1092,
+    "秦汉": 2362,
+    "秦": 115,
+    "西周": 319
+  },
+  "wo_object": {
+    "春秋": 1493,
+    "战国": 2118,
+    "秦汉": 5757,
+    "秦": 276,
+    "西周": 688
+  }
+}

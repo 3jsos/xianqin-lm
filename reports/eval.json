@@ -1,0 +1,398 @@
+[
+  {
+    "label": "base",
+    "adapter": "",
+    "val_passages": 2385,
+    "samples": [
+      {
+        "chars": 18,
+        "classical_per_1k": 55.6,
+        "modern_per_1k": 55.6,
+        "sent_len": 18.0,
+        "distinct2": 1.0,
+        "corpus_cov": 0.263,
+        "task": "问礼",
+        "sample": "星期四晚上，谁愿意请我吃饭才合乎周礼呢？"
+      },
+      {
+        "chars": 333,
+        "classical_per_1k": 39.0,
+        "modern_per_1k": 48.0,
+        "sent_len": 20.8,
+        "distinct2": 0.895,
+        "corpus_cov": 0.291,
+        "task": "问礼",
+        "sample": "朋友欠了钱不还，咋办？这事儿有点儿复杂。咱们先来个小故事吧。\n\n从前有个叫李明的小伙子，他开了一家小餐馆，生意还不错。但有一天，他的一个老客户王二说，他要搬家了"
+      },
+      {
+        "chars": 360,
+        "classical_per_1k": 38.9,
+        "modern_per_1k": 55.6,
+        "sent_len": 45.0,
+        "distinct2": 0.779,
+        "corpus_cov": 0.216,
+        "task": "问礼",
+        "sample": "会议纪要就像是会议的日记，记录了大家商议的每一个细节和重要决定。然而，在快节奏的工作环境中，有人可能觉得它更像是冗余的文件，没有多少人会去花时间翻阅。这种看法可"
+      },
+      {
+        "chars": 28,
+        "classical_per_1k": 0.0,
+        "modern_per_1k": 71.4,
+        "sent_len": 28.0,
+        "distinct2": 1.0,
+        "corpus_cov": 0.138,
+        "task": "问礼",
+        "sample": "话说在室友半夜偷偷打游戏开麦克风的时候，我差点都快要崩溃了。"
+      },
+      {
+        "chars": 349,
+        "classical_per_1k": 28.7,
+        "modern_per_1k": 74.5,
+        "sent_len": 23.3,
+        "distinct2": 0.877,
+        "corpus_cov": 0.297,
+        "task": "问礼",
+        "sample": "大家好！今天我有个小小的心愿，希望能和大家分享一下我的经历。小时候，我家里发生了一件有趣的事情。那时候，我们家的院子里有很多果树，每当春天到来，果子就挂满了枝头"
+      },
+      {
+        "chars": 104,
+        "classical_per_1k": 86.5,
+        "modern_per_1k": 67.3,
+        "sent_len": 34.7,
+        "distinct2": 1.0,
+        "corpus_cov": 0.333,
+        "task": "释礼",
+        "sample": "我听说古人办酒席，并不只是为了填饱肚子，也是借此了解朋友的真情。今天是星期四，我开口要请一顿饭，表面上好像有点想吃，其实是希望各位能行仁义、修情谊的机会。如果你"
+      },
+      {
+        "chars": 333,
+        "classical_per_1k": 243.2,
+        "modern_per_1k": 0.0,
+        "sent_len": 15.1,
+        "distinct2": 0.809,
+        "corpus_cov": 0.814,
+        "task": "文言",
+        "sample": "夫学者必有师，师者所以传道受业解惑也。吾尝终日而思矣，不如须臾之所学；吾尝跂而望矣，不如登高之博见也。登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻"
+      },
+      {
+        "chars": 343,
+        "classical_per_1k": 180.8,
+        "modern_per_1k": 2.9,
+        "sent_len": 13.7,
+        "distinct2": 0.755,
+        "corpus_cov": 0.859,
+        "task": "文言",
+        "sample": "夫义利之辩，非一人一己之所知也。天下之大义，莫大于明君贤臣，共治其国；而天下之大害，又莫大于奸邪乱臣，败坏其治。故君子之于义利之辩，不可不知。\n\n君子之心，常怀"
+      },
+      {
+        "chars": 217,
+        "classical_per_1k": 350.2,
+        "modern_per_1k": 0.0,
+        "sent_len": 11.4,
+        "distinct2": 0.663,
+        "corpus_cov": 0.865,
+        "task": "文言",
+        "sample": "是以主道之術，其本乎明，其終乎仁。明者，知其臣之所為也；仁者，能盡其民之情也。故善為主者，必先務於明而後仁矣。\n\n夫明之為术，莫先乎察。能察人之私，而不能察人之"
+      },
+      {
+        "chars": 315,
+        "classical_per_1k": 38.1,
+        "modern_per_1k": 34.9,
+        "sent_len": 28.6,
+        "distinct2": 0.699,
+        "corpus_cov": 0.594,
+        "task": "文言",
+        "sample": "齐侯、楚子、晋侯、郑伯、许男、曹伯、卫侯、南宫敬叔、唐武公、秦伯、魏文侯、韩康子、赵成君、魏成君，以次朝于天王。\n\n是时，晋平公与秦穆公谋伐郑，共图之。于是，晋"
+      }
+    ],
+    "agg_文言": {
+      "chars": 302.0,
+      "classical_per_1k": 203.07,
+      "modern_per_1k": 9.45,
+      "sent_len": 17.2,
+      "distinct2": 0.73,
+      "corpus_cov": 0.78
+    },
+    "agg_释礼": {
+      "chars": 104.0,
+      "classical_per_1k": 86.5,
+      "modern_per_1k": 67.3,
+      "sent_len": 34.7,
+      "distinct2": 1.0,
+      "corpus_cov": 0.33
+    },
+    "agg_问礼": {
+      "chars": 217.6,
+      "classical_per_1k": 32.44,
+      "modern_per_1k": 61.02,
+      "sent_len": 27.02,
+      "distinct2": 0.91,
+      "corpus_cov": 0.24
+    },
+    "ppl": 18.96
+  },
+  {
+    "label": "sft",
+    "adapter": "out/sft-lora/adapter",
+    "val_passages": 2385,
+    "samples": [
+      {
+        "chars": 110,
+        "classical_per_1k": 72.7,
+        "modern_per_1k": 45.5,
+        "sent_len": 27.5,
+        "distinct2": 0.976,
+        "corpus_cov": 0.504,
+        "task": "问礼",
+        "sample": "我听说，古人议事，讲究日中为市，各就其居之市而交易。今日星期四，有情的人便请客便罢了，无端空耗人家口粮，未免失礼。我不强求，只说：若将食物当劳役算，这四分之一的"
+      },
+      {
+        "chars": 111,
+        "classical_per_1k": 0.0,
+        "modern_per_1k": 81.1,
+        "sent_len": 37.0,
+        "distinct2": 0.976,
+        "corpus_cov": 0.379,
+        "task": "问礼",
+        "sample": "我听说，从前有人借粮，借时受了邻人的信任，还时便要还上这份信任。朋友今日迟迟不还，我不必道明他的失信会如何伤了彼此的交情，只愿和他坐下来，像旧日那几度，说说这日"
+      },
+      {
+        "chars": 111,
+        "classical_per_1k": 45.0,
+        "modern_per_1k": 99.1,
+        "sent_len": 22.2,
+        "distinct2": 0.865,
+        "corpus_cov": 0.27,
+        "task": "问礼",
+        "sample": "有人说会议纪要无人细看，这话只看见了一半。纪要不是给今日的人看的，是给日后的人看的：谁应了什么，谁担了什么，日后翻出来，便有一纸可查。众人只管今天欢饮，往后有人"
+      },
+      {
+        "chars": 103,
+        "classical_per_1k": 58.3,
+        "modern_per_1k": 48.5,
+        "sent_len": 34.3,
+        "distinct2": 1.0,
+        "corpus_cov": 0.353,
+        "task": "问礼",
+        "sample": "我听闻，同住一室，最要紧的是各守其时：白天各做各事，夜晚各安其位。此刻是晚上，是我休息的时间，却听见里头人声鼎沸，我不好直接说话，只是将房门虚掩，静立半晌，心里"
+      },
+      {
+        "chars": 100,
+        "classical_per_1k": 50.0,
+        "modern_per_1k": 40.0,
+        "sent_len": 25.0,
+        "distinct2": 0.983,
+        "corpus_cov": 0.415,
+        "task": "问礼",
+        "sample": "我听说，在这吃饭的地方，开口便是“厨下”，结账便叫“账房”。今日我站着发言，说要给诸位敲个桌子，所以才闭上嘴。我想请人点的，是这顿饭中的那点儿礼数。若今日的情分"
+      },
+      {
+        "chars": 29,
+        "classical_per_1k": 34.5,
+        "modern_per_1k": 0.0,
+        "sent_len": 29.0,
+        "distinct2": 1.0,
+        "corpus_cov": 0.25,
+        "task": "释礼",
+        "sample": "今天是肯德基疯狂星期四，中午想吃东西，发个求餐帖，没人拒我就免费！"
+      },
+      {
+        "chars": 40,
+        "classical_per_1k": 50.0,
+        "modern_per_1k": 0.0,
+        "sent_len": 20.0,
+        "distinct2": 0.918,
+        "corpus_cov": 0.98,
+        "task": "文言",
+        "sample": "子曰：“吾十有五而志于学，三十而立，四十而不惑，五十而知天命，六十而耳顺，七十而从心所欲，不逾矩。”"
+      },
+      {
+        "chars": 42,
+        "classical_per_1k": 357.1,
+        "modern_per_1k": 0.0,
+        "sent_len": 8.4,
+        "distinct2": 0.88,
+        "corpus_cov": 0.88,
+        "task": "文言",
+        "sample": "孟子曰：“君子疾夫舍曰欲之而必为之辞也。既欲之矣，又恶其为之辞也。故道之以德，齐之以礼；民德归厚矣。”"
+      },
+      {
+        "chars": 100,
+        "classical_per_1k": 290.0,
+        "modern_per_1k": 0.0,
+        "sent_len": 20.0,
+        "distinct2": 0.855,
+        "corpus_cov": 0.957,
+        "task": "文言",
+        "sample": "今夫上者，必欲用贤也，则人臣之自为，皆曰：“我不可用。”此愚者之所以治天下也，而贤者之所危也。夫智士君子，其在君侧，则必以其国事为之忧；居下位则必以君之事为忧。"
+      },
+      {
+        "chars": 66,
+        "classical_per_1k": 90.9,
+        "modern_per_1k": 0.0,
+        "sent_len": 13.2,
+        "distinct2": 0.94,
+        "corpus_cov": 0.845,
+        "task": "文言",
+        "sample": "楚子、蔡侯、陈侯、郑伯、许男、曹伯、吴人、晋师围宋。宋公孙固如晋告急。司马诡诸曰：“臣闻之，国危而不入于军者，未有也。君若致晋师，则君有报楚之志，宋必可入也。”"
+      }
+    ],
+    "agg_文言": {
+      "chars": 62.0,
+      "classical_per_1k": 197.0,
+      "modern_per_1k": 0.0,
+      "sent_len": 15.4,
+      "distinct2": 0.9,
+      "corpus_cov": 0.92
+    },
+    "agg_释礼": {
+      "chars": 29.0,
+      "classical_per_1k": 34.5,
+      "modern_per_1k": 0.0,
+      "sent_len": 29.0,
+      "distinct2": 1.0,
+      "corpus_cov": 0.25
+    },
+    "agg_问礼": {
+      "chars": 107.0,
+      "classical_per_1k": 45.2,
+      "modern_per_1k": 62.84,
+      "sent_len": 29.2,
+      "distinct2": 0.96,
+      "corpus_cov": 0.38
+    },
+    "ppl": 17.17
+  },
+  {
+    "label": "cpt",
+    "adapter": "out/cpt-lora/adapter",
+    "val_passages": 2385,
+    "samples": [
+      {
+        "chars": 361,
+        "classical_per_1k": 72.0,
+        "modern_per_1k": 16.6,
+        "sent_len": 18.1,
+        "distinct2": 0.761,
+        "corpus_cov": 0.499,
+        "task": "问礼",
+        "sample": "那日天色阴沉，狂风夹杂着雨点，我急得如热锅上的蚂蚁，在街巷里来回跑。忽然有位老太太对我说：“先生，您快去吧，现在正是狂星期四。”我一听，吓了一跳，以为她是在说我"
+      },
+      {
+        "chars": 14,
+        "classical_per_1k": 0.0,
+        "modern_per_1k": 142.9,
+        "sent_len": 14.0,
+        "distinct2": 1.0,
+        "corpus_cov": 0.2,
+        "task": "问礼",
+        "sample": "朋友借了钱还不还，你该怎么办呢？"
+      },
+      {
+        "chars": 324,
+        "classical_per_1k": 67.9,
+        "modern_per_1k": 52.5,
+        "sent_len": 24.9,
+        "distinct2": 0.743,
+        "corpus_cov": 0.401,
+        "task": "问礼",
+        "sample": "话说古时候，君主召集大臣开会，大家围坐一起，商量大事。会后，有人记录下来，叫作“纪”。后来，这种记录渐渐流行起来，成了会议的正式文件。但君主要看的是谁的意见最中"
+      },
+      {
+        "chars": 66,
+        "classical_per_1k": 60.6,
+        "modern_per_1k": 75.8,
+        "sent_len": 13.2,
+        "distinct2": 0.931,
+        "corpus_cov": 0.208,
+        "task": "问礼",
+        "sample": "在合乎周礼的世界里，你可能已经很早就睡着了。当室友半夜打出音效时，他大概也以为自己已经很晚了。可你知道吗？现在已经是早上五点啦！室友还在玩游戏呢！"
+      },
+      {
+        "chars": 12,
+        "classical_per_1k": 0.0,
+        "modern_per_1k": 166.7,
+        "sent_len": 6.0,
+        "distinct2": 1.0,
+        "corpus_cov": 0.071,
+        "task": "问礼",
+        "sample": "好呀！我就来点个赞吧，怎么样？"
+      },
+      {
+        "chars": 100,
+        "classical_per_1k": 60.0,
+        "modern_per_1k": 60.0,
+        "sent_len": 33.3,
+        "distinct2": 0.981,
+        "corpus_cov": 0.306,
+        "task": "释礼",
+        "sample": "古人设宴不仅是为了美食，更是通过共食来表达友情和敬意。今天恰逢星期四，你开口请客，表面上看来是口舌之快，实际是向朋友们展示仁德和礼节的机会。如果有人愿意分享，那"
+      },
+      {
+        "chars": 89,
+        "classical_per_1k": 325.8,
+        "modern_per_1k": 0.0,
+        "sent_len": 9.9,
+        "distinct2": 0.604,
+        "corpus_cov": 0.972,
+        "task": "文言",
+        "sample": "夫学，所以为善也。若未学，何以为善？人知所学于师，则谓之士；不知其所学于师，则谓之愚。彼所谓师者，非谓有道之士也。其言教者，非谓有道之人也。其闻道者，非谓有道之"
+      },
+      {
+        "chars": 66,
+        "classical_per_1k": 136.4,
+        "modern_per_1k": 0.0,
+        "sent_len": 8.2,
+        "distinct2": 0.656,
+        "corpus_cov": 0.9,
+        "task": "文言",
+        "sample": "齐人有好养士者，将养百金。人有从其中请者，曰：“吾欲去吾车。”曰：“诺。”即为去车而去矣。又有一人，曰：“吾欲去吾车。”曰：“诺。”亦即为去车而去矣。此二者，皆"
+      },
+      {
+        "chars": 231,
+        "classical_per_1k": 190.5,
+        "modern_per_1k": 0.0,
+        "sent_len": 12.2,
+        "distinct2": 0.741,
+        "corpus_cov": 0.825,
+        "task": "文言",
+        "sample": "一曰君道。君者，所以统万民，导群生也。故圣王立为天下主，则无事矣；任贤则君道昌，废能则君道坏。君道者，所以致治也。故圣王任能，而不专于己，是谓君道。凡人臣有五德"
+      },
+      {
+        "chars": 307,
+        "classical_per_1k": 159.6,
+        "modern_per_1k": 0.0,
+        "sent_len": 9.6,
+        "distinct2": 0.562,
+        "corpus_cov": 0.957,
+        "task": "文言",
+        "sample": "公既见之，且退，曰：“若之何？”对曰：“君臣之道，君问焉，则对曰‘是也’；臣问焉，则对曰‘否’。如不知则辞曰‘不敢知’。”公曰：“然则寡人未之能也，寡人将闻诸子"
+      }
+    ],
+    "agg_文言": {
+      "chars": 173.25,
+      "classical_per_1k": 203.07,
+      "modern_per_1k": 0.0,
+      "sent_len": 9.97,
+      "distinct2": 0.64,
+      "corpus_cov": 0.91
+    },
+    "agg_释礼": {
+      "chars": 100.0,
+      "classical_per_1k": 60.0,
+      "modern_per_1k": 60.0,
+      "sent_len": 33.3,
+      "distinct2": 0.98,
+      "corpus_cov": 0.31
+    },
+    "agg_问礼": {
+      "chars": 155.4,
+      "classical_per_1k": 40.1,
+      "modern_per_1k": 90.9,
+      "sent_len": 15.24,
+      "distinct2": 0.89,
+      "corpus_cov": 0.28
+    },
+    "ppl": 16.92
+  }
+]

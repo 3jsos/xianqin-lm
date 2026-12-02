@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>合乎周礼 · 先秦两汉</title>
+<meta name="description" content="把寻常话写成周礼体，也把周礼体翻回人话。本地先秦两汉文风模型。" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%238b1e1e'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='%23f7f2e6' font-family='serif'>礼</text></svg>" />
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="site-head">
+  <div class="seal" aria-hidden="true">礼</div>
+  <div class="titles">
+    <h1>合乎周礼</h1>
+    <p class="sub">先秦两汉 · 文言重训 · 问礼与释礼</p>
+  </div>
+  <div class="head-right">
+    <a class="console-btn" href="/console" target="_blank" rel="noopener">控制台</a>
+    <span class="badge" id="modelBadge">本地模型 · 加载中</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-dir="to_zhouli" role="tab">问礼<span>寻常话 → 先秦文言</span></button>
+  <button class="tab" data-dir="to_plain" role="tab">释礼<span>文言 → 人话</span></button>
+</nav>
+
+<main>
+  <section class="panel input-panel">
+    <div class="label-row">
+      <label for="input" id="inputLabel">原话</label>
+      <span class="counter"><span id="count">0</span> / <span id="limit">300</span></span>
+    </div>
+    <textarea id="input" rows="4" maxlength="900" placeholder="例：疯狂星期四，谁愿请我一食才合乎周礼"></textarea>
+
+    <div class="chips" id="examples"></div>
+
+    <div class="controls">
+      <div class="control">
+        <span class="control-label" id="modeLabel">辞气</span>
+        <div class="pills" id="modes"></div>
+        <span class="mode-hint" id="modeHint"></span>
+      </div>
+
+      <div class="control" id="levelControl">
+        <span class="control-label">篇幅</span>
+        <div class="pills" id="levels"></div>
+      </div>
+
+    </div>
+
+    <div class="submit-row">
+      <button id="go" class="go">问 礼</button>
+      <span class="hint" id="hint">Ctrl / ⌘ + Enter 可直接提交</span>
+    </div>
+  </section>
+
+  <section class="panel result-panel" id="resultPanel" hidden>
+    <div class="label-row">
+      <span class="label" id="resultLabel">礼帖</span>
+      <span class="latency" id="latency"></span>
+    </div>
+    <article class="letter" id="letter">
+      <div class="letter-rule"></div>
+      <div class="letter-body" id="output"></div>
+      <div class="letter-seal" aria-hidden="true">礼</div>
+    </article>
+    <div class="quote-line" id="quoteLine" hidden></div>
+    <div class="actions">
+      <button class="action" id="copyBtn">复制</button>
+      <button class="action" id="cardBtn">存为礼帖</button>
+      <button class="action ghost" id="againBtn">再问一次</button>
+    </div>
+  </section>
+
+  <section class="panel error-panel" id="errorPanel" hidden>
+    <p id="errorText"></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>语料：先秦两汉 96 部典籍 + 金文、清华简、睡虎地秦简、郭店楚简，约 668 万字（中文维基文库，CC BY-SA 3.0）</p>
+  <p>基座 Qwen3.5-2B · 两阶段 LoRA · 西周权重最高 · 参考
+    <a href="https://github.com/Aspirin0000/zhouli-translator" target="_blank" rel="noreferrer">Aspirin0000/zhouli-translator</a>
+  </p>
+  <p><a href="/console">控制台</a></p>
+  <p class="disclaimer">本地 2B 模型，生成可能跑题或偏短；名物以《说文解字》为范本，现代名词会自动改称古名。</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
