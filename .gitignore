@@ -49,3 +49,7 @@ data/clean/passages.jsonl
 release/
 reports/_*
 reports/repo_created.json
+
+# 凌晨运行报告与临时输出
+reports/overnight-*/
+reports/overnight-test.json
