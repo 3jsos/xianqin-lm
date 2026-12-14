@@ -44,3 +44,8 @@ tools/gh.zip
 reports/device_code.json
 scripts/gh_*.py
 data/clean/passages.jsonl
+
+# 发布打包与本机临时文件
+release/
+reports/_*
+reports/repo_created.json
