@@ -1,11 +1,8 @@
-# runtime dependencies for the web app + training
+# runtime dependencies for the web app and inference
+# tested with torch 2.6.0+cu124 / transformers 5.24.1 / peft 0.22.0 / accelerate 1.16.0
 torch>=2.4
-transformers>=4.44
+transformers>=5.0
 peft>=0.13
 accelerate>=0.33
 sentencepiece>=0.2
-datasets>=2.20
 requests>=2.31
-beautifulsoup4>=4.12
-lxml>=5.2
-zhconv>=1.4

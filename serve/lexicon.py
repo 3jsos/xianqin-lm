@@ -75,12 +75,23 @@ def sanitize(text: str) -> str:
     """Remove characters that render as tofu; drop sentences left with big holes."""
     text = STRAY_TAG.sub("", text)
     text = META_TAG.sub("", text)
+    # wiki template / conversion markup leaked from the corpus (strip first,
+    # before the sentence-level regexes can cut across template boundaries)
+    for _ in range(6):
+        cleaned = re.sub(r"\{\{[^{}]*\}\}", "", text)
+        if cleaned == text:
+            break
+        text = cleaned
+    text = re.sub(r"-\{([^{}]*)\}-", r"\1", text)
+    text = text.replace("{{", "").replace("}}", "")
     # the model sometimes echoes the prompt tail
     text = re.sub(r"篇幅：[^。]*。?", "", text)
     text = re.sub(r"(至少写到|不得罗列与本题无关)[^。]*。?", "", text)
     text = re.sub(r"(原话|上文)主体（[^）]*）：[^。]*。?", "", text)
     text = re.sub(r"(此篇为|此档为|此档)[^。]*。?", "", text)
     text = re.sub(r"[^。]*(未列序号|未用白话虚词|四百字左右|两段成文)[^。]*。?", "", text)
+    # meta commentary the 2B model sometimes appends after finishing the piece
+    text = re.sub(r"[^。！？\n]*(论断清晰|无多余之辞|一层推进：)[^。！？\n]*[。！？]?", "", text)
     text = EMOJI.sub("", text)
     text = _dedupe(text.strip())
     text = _dedupe_sentences(text)

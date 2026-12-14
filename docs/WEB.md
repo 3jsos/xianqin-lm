@@ -2,11 +2,12 @@
 
 ## 一键启动
 
-双击 `启动.bat`。它会：
+双击 `启动.bat`（macOS 双击 `start.command`，Linux 运行 `bash start.sh`）。它会调用
+`bootstrap.py`：
 
 1. 检查 Python 3.10+ 与依赖，缺依赖时自动 `pip install -r requirements.txt`；
-2. 检查基座 `data/models/Qwen3.5-2B` 与 `out/wenyan-sft/adapter`，缺基座时自动下载；
-3. 启动 `serve/web_server.py`，并打开 <http://127.0.0.1:8770>。
+2. 检查基座 `data/models/Qwen3.5-2B` 与 `out/wenyan-sft/adapter`，缺哪个就自动下载哪个；
+3. 静默启动 `serve/web_server.py`（pythonw，不弹黑窗），并打开 <http://127.0.0.1:8770>。
 
 首次启动要加载 2B 模型，页面右上角显示「加载中」，约 30–60 秒后变为「已就绪」。
 
@@ -16,7 +17,8 @@
 python serve/web_server.py --port 8770 --open
 ```
 
-停止：关闭那个黑色窗口，或在窗口里按 `Ctrl+C`。
+停止：在控制台点「关闭模型服务」，或在任务管理器结束 `pythonw.exe` 进程。
+`/api/health` 会返回当前设备（cuda/mps/cpu）与 adapter 路径，便于排错。
 
 > `启动.bat` 按 Windows 批处理的要求保存为 **GBK + CRLF**。用编辑器改完请另存为 ANSI/GBK，
 > 否则中文提示会变成乱码、甚至让 `if` 块解析失败。
@@ -27,7 +29,7 @@ python serve/web_server.py --port 8770 --open
 | --- | --- |
 | 问礼 / 释礼 | 问礼输出**先秦文言**（不再是白话翻译腔）；释礼把文言翻回人话 |
 | 辞气 | 疾如风 / 徐如林 / 侵掠如火 / 不动如山 / 难知如阴 / 动如雷震；鼠标悬停或选中时，右侧显示一句白话说明（见 docs/TONES.md） |
-| 释法 | 直白释义 / 耐心讲明 / 潜台词版 / 锐评拆穿 |
+| 释法 | 释礼不再手选，按输入自动判断（斥责类固定直白、以“我在骂你”开头） |
 | 篇幅 | 三档手选：**片言**（约100字，一段）/ **善哉问**（约400字，两段）/ **大哉问**（约800字，三至四段） |
 | 礼帖 | 结果以双框红线的帖子呈现，带朱印 |
 | 复制 / 存为礼帖 | 复制纯文本；用 Canvas 生成 900×1200 的 PNG 礼帖下载 |

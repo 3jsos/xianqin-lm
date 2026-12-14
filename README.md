@@ -5,26 +5,43 @@
 最后以网页与 OpenAI 兼容接口提供「问礼 / 释礼」。
 
 ```
-Wikisource API ─► 传世典籍 91 部
-        └──────► 金文/清华简/睡虎地/郭店 ─► 年代加权（西周6 > 春秋3 > 战国1.8 > 秦汉1）
-                                              │
-                                   CPT 4.32M tokens（Qwen3.5-2B, 4-bit LoRA）
-                                              │
-                     24 组文言种子 + 典籍仿写 ─► SFT 5,952 条
-                                              │
-                          /v1/chat/completions + 网页（问礼/释礼）
+Wikisource API ─► 传世典籍 91 部 + 出土文献 4 种 ─► 96 部 / 665 万字（清洗后）
+                                      │  年代加权（西周6 > 春秋3 > 战国1.8 > 秦汉1）
+                                      ▼
+                    CPT 4.32M tokens（Qwen3.5-2B，4-bit QLoRA）
+                                      ▼
+      SFT：5,952 条典籍仿写 + 六辞气 1,832 + 保主体 960 + 斥责 932
+                                      ▼
+      网页（问礼/释礼/六辞气/三档篇幅/引三礼） + OpenAI 兼容接口
 ```
 
-## 一键启动（网页版）
+## 一键启动（给不写代码的人）
 
-双击 **`启动.bat`**，或：
+| 系统 | 操作 |
+| --- | --- |
+| Windows | 双击 **`启动.bat`** |
+| macOS | 双击 **`start.command`** |
+| Linux | `bash start.sh` |
+
+首次运行会自动：安装 Python 依赖（约 4.6 GB）、下载 Qwen3.5-2B 基座（约 4.6 GB）、下载已训练的 adapter（154 MB）。
+之后只需 30–60 秒加载模型，浏览器打开 <http://127.0.0.1:8770>：问礼（现代话 → 先秦文言）、
+释礼（文言 → 人话），六辞气、三篇幅、礼帖导出。
+
+- 推理自动选择设备：NVIDIA CUDA（bf16）/ Apple Silicon MPS（float16）/ CPU（float32）；
+- 不需要 bitsandbytes，也不需要自己训练；
+- 国内访问 HuggingFace 较慢时，可先设置镜像再启动（Windows 在命令行 `set HF_ENDPOINT=https://hf-mirror.com`，
+  macOS/Linux 用 `HF_ENDPOINT=https://hf-mirror.com bash start.sh`），或用 ModelScope 下载基座到 `data/models/Qwen3.5-2B`。
+
+手动方式：
 
 ```bash
+pip install -r requirements.txt
+python bootstrap.py          # 装依赖 + 基座 + adapter（幂等，可重复运行）
 python serve/web_server.py --port 8770 --open
 ```
 
-打开 <http://127.0.0.1:8770>：问礼（现代话 → 先秦文言）、释礼（文言 → 人话），
-六辞气、三篇幅、礼帖导出。接口与配置见 [`docs/WEB.md`](docs/WEB.md)。
+接口与配置见 [`docs/WEB.md`](docs/WEB.md)，共享给别人用见 [`docs/SHARE.md`](docs/SHARE.md) 与
+[`docs/PUBLIC.md`](docs/PUBLIC.md)。
 
 
 ## 功能
@@ -54,12 +71,16 @@ docs/          TONES.md（六辞气）/ SUBJECT.md（主语）/ RHETORIC.md（�
 
 ## 直接使用已训练的 adapter
 
-不想自己训练，可直接下载 v0.3.0 的 LoRA 权重（约 154 MB）：
+不想自己训练，可直接使用已发布的 LoRA 权重（约 154 MB），最新为 **v0.3.1**（含斥责 SFT）：
 
-<https://github.com/3jsos/xianqin-lm/releases/tag/v0.3.0>
+- Releases：<https://github.com/3jsos/xianqin-lm/releases>
+- 自动下载安装：`python src/fetch_adapter.py`（解压到 `out/wenyan-sft/adapter`）
+
+手动：
 
 ```bash
-unzip adapter_qwen35_2b_wenyan_v3.zip -d out/wenyan-sft/adapter
+# 下载 v0.3.1 的 adapter_qwen35_2b_wenyan_v3_1.zip
+unzip adapter_qwen35_2b_wenyan_v3_1.zip -d out/wenyan-sft/adapter
 python serve/web_server.py --port 8770 --open
 ```
 
@@ -68,7 +89,12 @@ LoRA 推理不依赖 bitsandbytes；2B 模型在 16 GB 内存上可运行。
 
 ## 训练 / 复现
 
+训练需要 NVIDIA CUDA（bitsandbytes 不支持 Apple MPS）：
+
 ```bash
+pip install -r requirements-train.txt     # 训练额外依赖
+# 语料抓取/重建另需：pip install -r requirements-data.txt
+
 # 1) 语料
 python src/wikisource_scraper.py        # 91 部传世典籍（维基文库 API）
 python src/add_archaic.py               # 金文 22 器、清华简、睡虎地、郭店
@@ -82,13 +108,22 @@ python train/train_cpt_fast.py --model-path data/models/Qwen3.5-2B \
 python train/train_sft_fast.py --model-path data/models/Qwen3.5-2B \
   --init-adapter out/wenyan-cpt/adapter --seq-len 320 --lr 5e-5 --out out/wenyan-sft
 
-# 3) 评估
+# 3) 增量 SFT（六辞气 / 保主体 / 斥责；v0.3.1 的 adapter 依次叠加了这三轮）
+python src/build_tone_sft.py
+python train/train_sft_fast.py --model-path data/models/Qwen3.5-2B \
+  --init-adapter out/wenyan-sft/adapter --data data/clean/tone_sft.jsonl \
+  --seq-len 320 --lr 3e-5 --epochs 1 --out out/wenyan-sft-tone
+python src/build_preserve_sft.py       # 再用 preserve_sft.jsonl 训练一轮
+python src/build_insult_sft.py         # 再用 insult_sft.jsonl 训练一轮
+
+# 4) 评估
 python eval/generate.py --adapter out/wenyan-sft/adapter --out reports/samples_v2.json
 python eval/eval_style.py --adapter out/wenyan-sft/adapter \
   --samples reports/samples_v2.json --label sft_v2
 ```
 
-基座下载：`python src/download_model.py Qwen/Qwen3.5-2B data/models/Qwen3.5-2B`。
+基座下载：`python src/download_model.py Qwen/Qwen3.5-2B data/models/Qwen3.5-2B`
+（国内可加 `--endpoint https://hf-mirror.com`）。
 
 ## 两周语法规范
 
@@ -110,14 +145,24 @@ python eval/eval_style.py --adapter out/wenyan-sft/adapter \
 ## 目录
 
 ```
-src/       抓取（维基文库）、出土文献、清洗与年代加权、SFT 构建
+bootstrap.py / start.sh / start.command / 启动.bat   一键环境准备与启动
+src/       抓取（维基文库）、出土文献、清洗与年代加权、SFT 构建、模型/adapter 下载
 train/     CPT/SFT 快速训练循环（Trainer 在此卡上慢 5 倍，已弃用）、基准脚本
 eval/      生成样例、文风指标、快速困惑度
 serve/     OpenAI 兼容服务 + 网页服务 + 提示词
-web/       前端（无框架，单页）
-docs/      DATA.md / GRAMMAR.md / SUBJECT.md / RHETORIC.md / MODEL_CARD.md / WEB.md / SHARE.md（局域网共享）/ PUBLIC.md（有限公网）/ INTEGRATION.md
+web/       前端（无框架，单页）+ 控制台
+docs/      DATA / GRAMMAR / SUBJECT / RHETORIC / TONES / MODEL_CARD / WEB / SHARE / PUBLIC / INTEGRATION / REVIEW
 reports/   训练日志、样例、评估 JSON、REPORT.md
 ```
+
+## 已知优化空间
+
+- **数据规模偏小**：任务型 SFT 唯一场景只有 156 组（文言 24 / 六辞气 72 / 保主体 36 / 斥责 24），大量是重复；长文本（400/800 字）几乎没有训练样本。
+- **训练预算偏低**：CPT 仅 4.32M tokens，约等于语料的一遍偏少；4-bit QLoRA + seq 256/320 是 8GB 卡的折中。
+- **模型上限**：Qwen3.5-2B（1.88B）在长文结构、立场保持、引文贴合上仍有明显上限。
+- **评测不完整**：现有 ppl / 文风指标基于早期 adapter，尚未覆盖六辞气、三档篇幅、斥责保真与引文准确率。
+
+更完整的体检、优先级与实验建议见 [`docs/REVIEW.md`](docs/REVIEW.md)。
 
 ## 数据来源与合规
 

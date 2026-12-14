@@ -104,15 +104,22 @@ FORCE = [
 ]
 
 
+def _choose(quotes: list[dict], text: str, used: str) -> dict:
+    pool = [q for q in quotes if q["phrase"] not in used] or quotes
+    # curated quotes carry score=100; prefer them over algorithmic hits
+    if pool[0].get("score", 0) >= 50:
+        return pool[0]
+    top = pool[:3]
+    seed = sum(ord(c) for c in text)
+    return top[seed % len(top)]
+
+
 def pick(text: str, used: str = "") -> dict | None:
     if not _INDEX:
         return None
     for topic, words in FORCE:
         if topic in _INDEX and any(w in text for w in words):
-            quotes = _INDEX[topic]["quotes"]
-            pool = [q for q in quotes if q["phrase"] not in used] or quotes
-            seed = sum(ord(c) for c in text)
-            q = pool[seed % len(pool)]
+            q = _choose(_INDEX[topic]["quotes"], text, used)
             return {"book": q.get("book", "礼记"), "chapter": q.get("chapter", ""),
                     "text": q["phrase"], "full": q.get("full", q["phrase"]), "topics": [topic]}
     best, best_hits = None, 0
@@ -124,10 +131,7 @@ def pick(text: str, used: str = "") -> dict | None:
         best = "礼义" if "礼义" in _INDEX else next(iter(_INDEX), None)
     if best is None:
         return None
-    quotes = _INDEX[best]["quotes"]
-    pool = [q for q in quotes if q["phrase"] not in used] or quotes
-    seed = sum(ord(c) for c in text)
-    q = pool[seed % len(pool)]
+    q = _choose(_INDEX[best]["quotes"], text, used)
     return {"book": q.get("book", "礼记"), "chapter": q.get("chapter", ""),
             "text": q["phrase"], "full": q.get("full", q["phrase"]), "topics": [best]}
 

@@ -241,8 +241,9 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
                 "用“竖子”“尔愚甚矣”“不足与谋”一类先秦斥语，不用现代脏话，"
                 "不得改成第三人称叙事，不得弱化为“劝他冷静/别乱说话”。")
         max_new = {"brief": 320, "middle": 820, "long": 1600}[level]
-        min_new = {"brief": 60, "middle": 180, "long": 850}[level]
-        if mode in ("wind", "veil"):
+        # Qwen counts tokens, not chars: ~180 tokens produced only ~120-250 chars
+        min_new = {"brief": 60, "middle": 520, "long": 850}[level]
+        if mode in ("wind", "veil") and level == "brief":
             min_new = 0
         temp = 0.8
     else:
@@ -421,6 +422,23 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
             if len(extra) < 50:
                 break
             result = result.rstrip() + "\n\n" + extra.lstrip()
+    # 善哉问：2B 容易写短，不足 330 字时续写到四百字左右
+    if direction == "to_zhouli" and level == "middle":
+        for _ in range(2):
+            if len(result) >= 330:
+                break
+            cont = [
+                {"role": "system", "content": WENYAN_SPEC +
+                 "\n续写下面这篇文言，承接上文，不得重复已写的句子与人名，补足至四百字左右，至少三百五十字；"
+                 "分两段，末段收以判断或反问；不另起标题，不加序号。"},
+                {"role": "user", "content": result},
+            ]
+            extra = ENGINE.generate(cont, max_new=420, min_new=0, temperature=0.7)
+            extra = sanitize(extra)
+            extra, _, _ = regulate(extra)
+            if len(extra) < 40:
+                break
+            result = result.rstrip() + "\n\n" + extra.lstrip()
     quote = None
     if (direction == "to_zhouli" and os.environ.get("ZHULI_QUOTE", "1") != "0"
             and detect_intent(text) != "insult"):
@@ -508,8 +526,12 @@ class Handler(BaseHTTPRequestHandler):
             self._json(401, {"error": "unauthorized"})
             return
         if path == "/api/health":
-            self._json(200, {"status": "ok" if STATE["ready"] else "loading",
-                             "model": "xianqin-wenyan", "requests": STATE["requests"]})
+            self._json(200, {
+                "status": "ok" if STATE["ready"] else "loading",
+                "model": "xianqin-wenyan", "requests": STATE["requests"],
+                "device": str(getattr(ENGINE, "device", "") or ""),
+                "adapter": ADAPTER_PATH or "out/wenyan-sft/adapter",
+            })
             return
         if path == "/console":
             target = (WEB / "console.html").resolve()
@@ -522,6 +544,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {
                 "ready": STATE["ready"], "model": "xianqin-wenyan",
                 "adapter": str(os.environ.get("ADAPTER_PATH", "out/wenyan-sft/adapter")),
+                "device": str(getattr(ENGINE, "device", "") or ""),
                 "uptime_s": int(time.time() - STATE["started"]),
                 "requests": STATE["requests"], "avg_ms": avg,
                 "quote": os.environ.get("ZHULI_QUOTE", "1") != "0",

@@ -140,6 +140,7 @@ async function refresh() {
       ["模型", s.ready ? "已就绪" : "加载中"],
       ["基座", "Qwen3.5-2B"],
       ["adapter", s.adapter.split(/[\\/]/).slice(-2).join("/")],
+      ["设备", s.device || "-"],
       ["运行", Math.floor(s.uptime_s / 60) + " 分"],
       ["请求", s.requests],
       ["平均耗时", (s.avg_ms / 1000).toFixed(1) + " s"],

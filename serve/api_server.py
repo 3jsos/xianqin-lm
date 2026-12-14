@@ -39,8 +39,20 @@ def load(model_path: str, adapter: str) -> None:
     tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id, torch_dtype=torch.bfloat16, device_map={"": 0}, trust_remote_code=True)
+    if torch.cuda.is_available():
+        dtype = torch.bfloat16
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id, torch_dtype=dtype, device_map={"": 0}, trust_remote_code=True)
+    else:
+        mps = getattr(torch.backends, "mps", None)
+        if mps is not None and mps.is_available():
+            dtype = torch.float16
+            device = "mps"
+        else:
+            dtype = torch.float32
+            device = "cpu"
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id, torch_dtype=dtype, trust_remote_code=True).to(device)
     if adapter:
         print("attaching adapter", adapter, flush=True)
         model = PeftModel.from_pretrained(model, str(ROOT / adapter))

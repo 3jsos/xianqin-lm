@@ -59,6 +59,14 @@ def clean_text(s: str) -> str:
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"\[\[[^\]]*\|([^\]]*)\]\]", r"\1", s)
     s = s.replace("[[", "").replace("]]", "")
+    # wiki templates ({{*|...}}, nested) and conversion markers -{...}-
+    for _ in range(6):
+        s2 = re.sub(r"\{\{[^{}]*\}\}", "", s)
+        if s2 == s:
+            break
+        s = s2
+    s = re.sub(r"-\{([^{}]*)\}-", r"\1", s)
+    s = s.replace("{{", "").replace("}}", "").replace("-{", "").replace("}-", "").replace("*|", "")
     s = PAREN.sub("", s)
     s = NOISE.sub("", s)
     s = re.sub(r"\s+", "", s)

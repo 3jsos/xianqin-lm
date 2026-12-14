@@ -1,0 +1,5 @@
+# additional dependencies for training (CUDA)
+# Linux/Windows + NVIDIA GPU; bitsandbytes does not support Apple MPS
+-r requirements.txt
+datasets>=2.20
+bitsandbytes>=0.45
