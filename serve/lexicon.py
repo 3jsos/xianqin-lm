@@ -92,6 +92,11 @@ def sanitize(text: str) -> str:
     text = re.sub(r"[^。]*(未列序号|未用白话虚词|四百字左右|两段成文)[^。]*。?", "", text)
     # meta commentary the 2B model sometimes appends after finishing the piece
     text = re.sub(r"[^。！？\n]*(论断清晰|无多余之辞|一层推进：)[^。！？\n]*[。！？]?", "", text)
+    # leaked editing notes seen in the retrained candidate (e.g. "全文未改其义")
+    text = re.sub(r"[^。！？\n]*(全文未改其义|仅使其可被看见|注分两段|增其可见|此处不谈|此处不逐|此题不应|不逐篇|逐篇评述|此非本意)[^。！？\n]*[。！？]?", "", text)
+    # stray ASCII / control-like artifacts (e.g. "=0⸅|")
+    text = re.sub(r"[=0-9A-Za-z|~^_`\\#@]+", "", text)
+    text = text.replace("⸅", "").replace("\u2e05", "").replace("\u2e06", "")
     text = EMOJI.sub("", text)
     text = _dedupe(text.strip())
     text = _dedupe_sentences(text)

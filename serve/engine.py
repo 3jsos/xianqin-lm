@@ -124,26 +124,31 @@ class Engine:
 
     def generate(self, messages: list[dict], max_new: int = 420,
                  temperature: float = 0.85, top_p: float = 0.92,
-                 min_new: int = 0) -> str:
+                 min_new: int = 0, repetition_penalty: float | None = None,
+                 no_repeat_ngram_size: int | None = None) -> str:
         if self.model is None:
             raise RuntimeError("model not loaded")
+        rp = getattr(self, "repetition_penalty", 1.06) if repetition_penalty is None else repetition_penalty
+        nr = getattr(self, "no_repeat_ngram_size", 0) if no_repeat_ngram_size is None else no_repeat_ngram_size
         try:
             prompt = self.tok.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         except TypeError:
             prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = self.tok(prompt, return_tensors="pt").to(self.model.device)
+        gen_kw = dict(
+            max_new_tokens=max(32, min(max_new, 1500)),
+            min_new_tokens=max(0, min(min_new, max_new - 8)),
+            do_sample=temperature > 0.05,
+            temperature=max(0.05, temperature),
+            top_p=top_p,
+            repetition_penalty=rp,
+            eos_token_id=self._eos_ids(),
+            pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id,
+        )
+        if nr:
+            gen_kw["no_repeat_ngram_size"] = int(nr)
         with self.lock, torch.no_grad():
-            out = self.model.generate(
-                **inputs,
-                max_new_tokens=max(32, min(max_new, 1500)),
-                min_new_tokens=max(0, min(min_new, max_new - 8)),
-                do_sample=temperature > 0.05,
-                temperature=max(0.05, temperature),
-                top_p=top_p,
-                repetition_penalty=1.06,
-                eos_token_id=self._eos_ids(),
-                pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id,
-            )
+            out = self.model.generate(**inputs, **gen_kw)
         text = self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
         return clean_output(text)

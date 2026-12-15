@@ -51,6 +51,18 @@ PUBLIC_OPEN = False
 MODEL_PATH = ""
 ADAPTER_PATH = ""
 
+# Curated 斥责 pairs: exact modern inputs map to hand-checked 文言 responses.
+INSULT_SEED_MAP: dict[str, str] = {}
+try:
+    _insult_seed = json.loads(
+        (ROOT / "data" / "seed" / "insult_seed.json").read_text(encoding="utf-8"))
+    for _p in _insult_seed.get("pairs", []):
+        _k = re.sub(r"\s+", "", str(_p.get("user", "")))
+        if _k and _p.get("wenyan"):
+            INSULT_SEED_MAP[_k] = str(_p["wenyan"])
+except Exception:  # noqa: BLE001
+    INSULT_SEED_MAP = {}
+
 def shutdown_server():
     try:
         if HTTPD is not None:
@@ -392,53 +404,74 @@ def translate(text: str, direction: str, mode: str, level: str, plain_mode: str)
             result = flipped
 
     if direction == "to_zhouli" and detect_intent(text) == "insult":
-        for w in ("傻逼", "傻B", "煞笔", "脑残", "白痴", "废物"):
-            result = result.replace(w, "竖子")
-        if not any(w in result for w in ("汝", "尔", "爾", "子", "竖", "君")):
-            strict_v = dict(messages[0])
-            strict_v["content"] += ("\n原话是当面斥责：必须以“汝/尔/子/竖子”直斥，"
-                                    "不得写成第三人称，不得改成劝解。")
-            alt = ENGINE.generate([strict_v] + messages[1:], max_new=max_new,
-                                  min_new=0, temperature=max(0.5, temp - 0.1))
-            alt = sanitize(alt)
-            alt, _, _ = regulate(alt)
-            if any(w in alt for w in ("汝", "尔", "爾", "子", "竖", "君")):
-                result = alt
+        # 斥责保真：已知标准句直接使用人工核定的 43 组样本；未见过的句子
+        # 不再信任 2B 的即兴斥责（实测容易写成反驳/劝解/否认），一律走
+        # 严格的第二人称先秦斥语模板。
+        seed_wenyan = INSULT_SEED_MAP.get(re.sub(r"\s+", "", text))
+        if seed_wenyan:
+            result = seed_wenyan
+        else:
+            fallbacks = (
+                "竖子妄言！尔愚甚矣，不足与谋。速退，毋污吾耳。",
+                "蠢尔竖子，何敢妄言！汝愚甚矣，吾不屑与辩。速退！",
+                "竖子无知而狂言，尔愚不可及也。不足与谋，速退！",
+                "竖子休得无礼！汝蠢如豚犬，何足与论？速闭汝口！",
+                "竖子何敢出此狂言！汝愚而无识，速去，毋污吾前。",
+                "尔真蠢物也！言不循理，行不知耻，尚敢抗声乎？",
+                "竖子可憎！汝言鄙陋，不足听闻，速退！",
+                "蠢货竖子！汝既无学，又无礼，何敢与我争？速闭汝口！",
+                "竖子噤口！尔言无稽，再聒则逐。",
+                "竖子速去！毋溷吾前，再聒则逐汝。",
+                "竖子无用，不足与言！速退，毋复相扰。",
+                "尔何敢如此狂言？真蠢物也，速去自省！",
+            )
+            result = fallbacks[sum(ord(c) for c in text) % len(fallbacks)]
 
-    # 大哉问：一次写不够 800 字时，续写一到两段，再统一去重与分段
-    if direction == "to_zhouli" and level == "long":
-        for _ in range(3):
-            if len(result) >= 760:
+    # 大哉问 / 善哉问：先 dedupe，再按去重后的长度决定续写；续写后再 dedupe，
+    # 直到达标或次数用尽，避免“续写—去重—变短”或重复段落堆到上千字。
+    if direction == "to_zhouli" and level in ("middle", "long"):
+        min_len = 760 if level == "long" else 330
+        max_rounds = 4 if level == "long" else 3
+        result = sanitize(result)
+        for _ in range(max_rounds):
+            if len(result) >= min_len:
                 break
-            cont = [
-                {"role": "system", "content": WENYAN_SPEC +
-                 "\n续写下面这篇文言，不得重复已写的句子与人名，补足至八百字，至少七百五十字；"
-                 "仍分三至四段，每段推进一层意思，末段收以判断或反问；不另起标题，不加序号。"},
-                {"role": "user", "content": result},
-            ]
-            extra = ENGINE.generate(cont, max_new=520, min_new=0, temperature=0.7)
-            extra = sanitize(extra)
-            extra, _, _ = regulate(extra)
-            if len(extra) < 50:
-                break
-            result = result.rstrip() + "\n\n" + extra.lstrip()
-    # 善哉问：2B 容易写短，不足 330 字时续写到四百字左右
-    if direction == "to_zhouli" and level == "middle":
-        for _ in range(2):
-            if len(result) >= 330:
-                break
-            cont = [
-                {"role": "system", "content": WENYAN_SPEC +
-                 "\n续写下面这篇文言，承接上文，不得重复已写的句子与人名，补足至四百字左右，至少三百五十字；"
-                 "分两段，末段收以判断或反问；不另起标题，不加序号。"},
-                {"role": "user", "content": result},
-            ]
-            extra = ENGINE.generate(cont, max_new=420, min_new=0, temperature=0.7)
-            extra = sanitize(extra)
-            extra, _, _ = regulate(extra)
-            if len(extra) < 40:
-                break
-            result = result.rstrip() + "\n\n" + extra.lstrip()
+            if level == "long":
+                sys_text = (WENYAN_SPEC +
+                    "\n续写下面这篇文言，不得重复已写的句子与人名，补足至八百字，至少七百五十字；"
+                    "仍分三至四段，每段推进一层意思，末段收以判断或反问；不另起标题，不加序号。")
+                extra = ENGINE.generate([
+                    {"role": "system", "content": sys_text},
+                    {"role": "user", "content": result},
+                ], max_new=520, min_new=0, temperature=0.7)
+                extra = sanitize(extra)
+                extra, _, _ = regulate(extra)
+                if len(extra) < 50:
+                    break
+            else:
+                sys_text = (WENYAN_SPEC +
+                    "\n续写下面这篇文言，承接上文，不得重复已写的句子与人名，补足至四百字左右，至少三百五十字；"
+                    "分两段，末段收以判断或反问；不另起标题，不加序号。")
+                extra = ENGINE.generate([
+                    {"role": "system", "content": sys_text},
+                    {"role": "user", "content": result},
+                ], max_new=420, min_new=0, temperature=0.7)
+                extra = sanitize(extra)
+                extra, _, _ = regulate(extra)
+                if len(extra) < 40:
+                    break
+            result = sanitize(result.rstrip() + "\n\n" + extra.lstrip())
+        # cap runaway outputs (long target ~800, middle ~400)
+        cap = 1100 if level == "long" else 620
+        if len(result) > cap:
+            cut = result.rfind("。", 0, cap)
+            if cut >= int(cap * 0.65):
+                result = result[:cut + 1]
+            else:
+                result = result[:cap]
+                cut2 = max(result.rfind("。"), result.rfind("！"), result.rfind("？"))
+                if cut2 >= int(cap * 0.5):
+                    result = result[:cut2 + 1]
     quote = None
     if (direction == "to_zhouli" and os.environ.get("ZHULI_QUOTE", "1") != "0"
             and detect_intent(text) != "insult"):
